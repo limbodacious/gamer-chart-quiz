@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What kind of gamer are you?</title>
+<meta name="description" content="Tap the games you've played on an old 4chan gaming chart and see what kind of gamer you are.">
+<meta property="og:title" content="What kind of gamer are you?">
+<meta property="og:description" content="Tap the games you've played on an old 4chan gaming chart and see what kind of gamer you are.">
+<style>
+  :root {
+    --bg: #ffffff; --ink: #111111; --muted: #666666; --line: #111111; --soft: #e6e6e6;
+    --pick: #1f5fd1; --pick-ink: #ffffff; --bar: #1f5fd1; --track: #ececec;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #141414; --ink: #f2f2f2; --muted: #a0a0a0; --line: #f2f2f2; --soft: #2a2a2a;
+            --pick: #5b8ef0; --pick-ink: #0b0b0b; --bar: #5b8ef0; --track: #2c2c2c; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.4 Arial, Helvetica, sans-serif; }
+  header, main, footer { max-width: 1500px; margin: 0 auto; padding: 0 16px; }
+  header { padding-top: 20px; }
+  h1 { font-size: 28px; margin: 0 0 4px; }
+  h2 { font-size: 20px; margin: 28px 0 10px; }
+  p { margin: 0 0 10px; }
+  .muted { color: var(--muted); }
+  .controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 12px 0 16px; }
+  .controls input[type=search] { font: inherit; padding: 8px 10px; border: 2px solid var(--line); background: var(--bg); color: var(--ink); min-width: 220px; }
+  button { font: inherit; font-weight: bold; padding: 8px 14px; border: 2px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  button.primary { background: var(--ink); color: var(--bg); }
+  button:disabled, button.primary:disabled { background: var(--soft); color: var(--ink); opacity: 1; cursor: not-allowed; }
+  input[type=checkbox] { width: 20px; height: 20px; }
+  #sharedbar { border: 2px solid var(--line); padding: 12px; margin: 16px 0 8px; }
+  #sharedbar p { margin: 0; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  #gloss h3 { font-size: 17px; margin: 18px 0 4px; }
+
+  /* The chart grid: 1 label column + 15 game columns */
+  .grid { display: grid; grid-template-columns: 110px repeat(15, minmax(72px, 1fr)); border-top: 2px solid var(--line); border-left: 2px solid var(--line); }
+  .grid > div { border-right: 2px solid var(--line); border-bottom: 2px solid var(--line); min-height: 64px; }
+  .colhead, .rowhead { display: flex; align-items: center; justify-content: center; font-weight: bold; text-align: center; padding: 4px; }
+  .colhead { font-size: 15px; position: sticky; top: 0; background: var(--bg); z-index: 1; }
+  .rowhead { font-size: 16px; }
+  .corner { background: var(--bg); }
+  .cell { display: flex; flex-direction: column; justify-content: center; padding: 6px; font-size: 12.5px; cursor: pointer; text-align: center; user-select: none; overflow-wrap: anywhere; min-width: 0; }
+  .cell:hover { background: var(--soft); }
+  .cell.on { background: var(--pick); color: var(--pick-ink); }
+  .cell .ctag { display: none; }
+  .cell.hidden { visibility: hidden; }
+  .cell:focus-visible { outline: 3px solid var(--pick); outline-offset: -5px; }
+
+  /* Phones: one row type per block, three games per line (15 divides evenly) */
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); border-right: 2px solid var(--line); }
+    .grid > div { border-right: 1px solid var(--soft); border-bottom: 1px solid var(--soft); min-height: 64px; }
+    .colhead, .corner { display: none; }
+    .rowhead { grid-column: 1 / -1; justify-content: flex-start; font-size: 18px; padding: 10px 8px; border-top: 2px solid var(--line); border-bottom: 2px solid var(--line); border-right: 0; }
+    .cell { text-align: left; }
+    .cell .ctag { display: block; font-size: 11px; }
+    .cell.hidden, .rowhead.hidden { display: none; }
+    button, .controls input[type=search] { min-height: 44px; }
+    .bar-bottom { gap: 8px; padding: 10px 8px; white-space: nowrap; }
+    .bar-bottom button { padding: 8px 10px; }
+    .count .of, .count .pl { display: none; }
+    .count .tot::before { content: " / "; }
+  }
+
+  .bar-bottom { position: sticky; bottom: 0; background: var(--bg); border-top: 2px solid var(--line); padding: 10px 16px; display: flex; gap: 12px; align-items: center; justify-content: center; z-index: 2; }
+  .count { font-weight: bold; font-size: 17px; }
+  .bar-bottom button { white-space: nowrap; }
+
+  #results { display: none; padding-bottom: 40px; }
+  #results.show { display: block; }
+  .verdict { font-size: 30px; font-weight: bold; margin: 8px 0; }
+  .stats { display: flex; flex-wrap: wrap; gap: 28px; margin: 12px 0 4px; }
+  .stat .n { font-size: 26px; font-weight: bold; }
+  @media (max-width: 900px) { .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } }
+  body.shared .bar-bottom { display: none; }
+  .cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  @media (max-width: 900px) { .cols2 { grid-template-columns: 1fr; } }
+  table.bars { width: 100%; border-collapse: collapse; }
+  table.bars td { padding: 3px 0; vertical-align: middle; }
+  table.bars td.lbl { width: 120px; font-weight: bold; }
+  table.bars td.val { width: 78px; text-align: right; font-variant-numeric: tabular-nums; }
+  .track { height: 14px; background: var(--track); border-radius: 0 4px 4px 0; margin: 0 8px; }
+  .fill { height: 14px; background: var(--bar); border-radius: 0 4px 4px 0; min-width: 0; }
+  .mini { display: grid; grid-template-columns: repeat(15, 14px); gap: 2px; margin-top: 8px; }
+  .mini span { width: 14px; height: 14px; background: var(--track); border-radius: 2px; }
+  .mini span.on { background: var(--bar); }
+  dl.gloss dt { font-weight: bold; margin-top: 10px; }
+  dl.gloss dd { margin: 2px 0 0 0; }
+  footer { padding: 24px 16px 90px; font-size: 13px; }
+  .note { font-size: 13px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>What kind of gamer are you?</h1>
+  <p>Tap every game you've played, then press <b>Results</b>.</p>
+  <div class="controls">
+    <input type="search" id="q" placeholder="Find a game" aria-label="Find a game">
+  </div>
+</header>
+<main>
+  <div class="grid" id="grid" role="group" aria-label="Game chart"></div>
+
+  <section id="results" aria-live="polite">
+    <div id="sharedbar" hidden><p><b>This is someone's result.</b> <button type="button" id="mine">Take the quiz yourself</button></p></div>
+    <h2 id="rtitle">Your results</h2>
+    <div class="verdict" id="verdict"></div>
+    <p id="blurb"></p>
+    <div class="stats" id="stats"></div>
+    <div class="cols2">
+      <div><h2>By row</h2><p class="muted note" id="rownote">Share of each row you've played.</p><table class="bars" id="rowbars"></table></div>
+      <div><h2>By column</h2><p class="muted note" id="colnote">Share of each column you've played.</p><table class="bars" id="colbars"></table></div>
+    </div>
+    <h2 id="ctitle">Your chart</h2>
+    <p class="muted note" id="minnote">Each square is one game, laid out like the chart. Filled squares are the ones you played.</p>
+    <div class="mini" id="mini" aria-hidden="true"></div>
+    <p style="margin-top:16px" id="copyrow"><button type="button" id="copy">Copy link to my results</button> <span id="copied" class="muted"></span></p>
+  </section>
+
+  <h2>What the labels mean</h2>
+  <p>Each game sits in a row (what kind of game it is) and a column (why people play it), the way an old 4chan gaming chart sorted them.</p>
+  <div class="gloss" id="gloss"></div>
+</main>
+<footer class="muted">
+  Chart posted on X by @Everice15 on 2026-12-14, who says it came from 4chan's /v/ board. Its exact first post is not known. Titles were typed by hand from the image; 4 of 225 cells could not be identified. Game names belong to their owners.
+</footer>
+<section class="bar-bottom" aria-label="Quiz controls">
+  <span class="count" id="count"><span id="cn">0</span><span class="of"> of </span><span class="tot">225</span><span class="pl"> played</span></span>
+  <button type="button" class="primary" id="go" disabled>Pick 5 more</button>
+  <button type="button" id="clear">Clear</button>
+</section>
+
+<script>
+const DATA = {"rows":["Artificial","Fake","Forced","Cringe","Honest","Kino","Ludo","Liminal","Trans-coded","Mainstream","Zoomer","Boomer","Weeb","Based","Grug"],"cols":["Soul","Core","Pilled","Kino","Spicy","Fun","Cringe","Reddit","Slop","Nostalgia","Ludo","Humor","Trash","Cute","FOTM"],"games":[["Dark Souls III","high"],["Armored Core","high"],["Factorio","high"],["Noita","high"],["Sexchess","high"],["Zachtronics Solitaire Collection","high"],["Needy Streamer Overload","medium"],["YIIK: A Postmodern RPG","high"],["WarioWare","high"],["Hypnospace Outlaw","high"],["El Shaddai: Ascension of the Metatron","high"],["Cory in the House","high"],["Yurukill: The Calumniation Games","high"],["Pragmata","high"],["MultiVersus","high"],["R-Type Final 2","high"],["Ed, Edd n Eddy (game)","medium"],["Metal Gear Solid 2: Sons of Liberty","high"],["Metal Gear Solid V: The Phantom Pain","high"],["Street Fighter 6","high"],["Dota 2","high"],["Star Citizen","high"],["Mother 3","high"],["Bleach: Dark Souls","high"],["Warhammer 40,000: Boltgun","high"],["Mass Effect 3","high"],["Jackbox Games","high"],["War Thunder","high"],["Fire Emblem Awakening","high"],["Fall Guys","high"],["Super Mario Bros. Wonder","high"],["Crisis Core: Final Fantasy VII","high"],["The Binding of Isaac: Rebirth","high"],["Ghost of Tsushima","high"],["Helltaker","high"],["Doom Eternal","high"],["Cat Girl Without Salad: Amuse-Bouche","high"],["High on Life","high"],["Horizon Zero Dawn","high"],["Mario & Luigi: Superstar Saga + Bowser's Minions","high"],["Vanquish","high"],["The Last Hero of Nostalgaia","high"],["Artifact","high"],["Oneirism","medium"],["Shovel Knight","high"],["Shadow the Hedgehog","high"],["Battleborn","high"],["Anonymous;Agony","medium"],["DmC: Devil May Cry","high"],["Summertime Saga","high"],["Splatoon","high"],["Forspoken","high"],["Borderlands 3","high"],["Watch Dogs 2","high"],["Robot Unicorn Attack","high"],["Sonic R","high"],["Tony Hawk's Underground 2","high"],["Redfall","high"],["Little Witch Nobeta","high"],["Baldi's Basics Plus","high"],["Dark Souls","high"],["Pooh's Home Run Derby","high"],["Peggle Deluxe","high"],["Cave Story","high"],["Leisure Suit Larry: Magna Cum Laude","high"],["Tetris","high"],["Five Nights at Freddy's","high"],["Deep Rock Galactic","high"],["Halo Wars","high"],["RollerCoaster Tycoon 2","high"],["Rain World","high"],["Barkley, Shut Up and Jam: Gaiden","high"],["Unidentified pixel game (pink figure in a doorway)","low"],["Avalon Code","high"],["Transformice","high"],["Black Souls","high"],["Kino's Journey II (Kino no Tabi II)","high"],["Lobotomy Corporation","high"],["The Movies","high"],["Phantasmagoria: A Puzzle of Flesh","high"],["Castlevania: Symphony of the Night","high"],["Stranger of Paradise: Final Fantasy Origin","high"],["Persona 4 Golden","high"],["Assassin's Creed IV: Black Flag","high"],["The Legend of Zelda: Majora's Mask","high"],["Dragon's Dogma: Dark Arisen","high"],["Way of the Samurai 2","high"],["Kane & Lynch 2: Dog Days","high"],["Made in Abyss: Binary Star Falling into Darkness","high"],["A /v/ chart (joke cell)","medium"],["Sekiro: Shadows Die Twice","high"],["Vampire: The Masquerade - Bloodlines","high"],["killer7","high"],["UnderRail","high"],["Sengoku Rance","high"],["Devil May Cry","high"],["BlazBlue","high"],["Portal 2","high"],["Death Stranding","high"],["Arcanum: Of Steamworks and Magick Obscura","high"],["Star Wars: Knights of the Old Republic","high"],["God Hand","high"],["Cruelty Squad","high"],["Unidentified Japanese anime collage game","low"],["My Summer Car","high"],["Bloodborne","high"],["Yume Nikki","high"],["Unidentified game (orange logo)","low"],["Fear & Hunger","high"],["Haydee","high"],["Superhot","high"],["The Beginner's Guide","high"],["Liminal Space (game)","medium"],["Far Cry 3","high"],["The Elder Scrolls II: Daggerfall","high"],["F.E.A.R.","high"],["The Stanley Parable","high"],["Big Rigs: Over the Road Racing","high"],["The Citadel","high"],["MyHouse.wad (Doom mod)","high"],["Celeste","high"],["Fallout: New Vegas","high"],["Dragon Age: Inquisition","high"],["NieR Replicant","high"],["NEET Girl Date Night","high"],["Ultrakill","high"],["Revolution 60","high"],["Omori","high"],["Final Fantasy XIV Online","high"],["Gimmick!","high"],["Rondo Duo","medium"],["Goodbye Volcano High","high"],["Gone Home","high"],["A Hat in Time","high"],["Guilty Gear Strive","high"],["Fable","high"],["FIFA 22","high"],["The Last of Us Part II","high"],["Grand Theft Auto V","high"],["Fate/Grand Order","high"],["Overwatch","high"],["Saints Row (2022)","high"],["God of War (2018)","high"],["The Legend of Zelda: Tears of the Kingdom","high"],["Pokemon Red","high"],["Gears of War","high"],["Uncharted: Drake's Fortune","high"],["RAID: Shadow Legends","high"],["Recettear","high"],["Untitled Goose Game","high"],["Friday Night Funkin'","high"],["Among Us","high"],["Roblox","high"],["Metal Gear Rising: Revengeance","high"],["Neon White","high"],["Rocket League","high"],["Cyberpunk 2077","high"],["Apex Legends","high"],["Valorant","high"],["Minecraft","high"],["Undertale","high"],["VRChat","high"],["Fortnite","high"],["Genshin Impact","high"],["Pokemon Go","high"],["Age of Empires II","high"],["Quake III Arena","high"],["Return to Castle Wolfenstein","high"],["Command & Conquer","high"],["Looking for Love (in Several Wrong Places)","high"],["Sonic the Hedgehog 2","high"],["Omikron: The Nomad Soul","high"],["Doom (1993)","high"],["Daikatana","high"],["Pong","high"],["Half-Life","high"],["The Mystery of the Druids","high"],["E.T. the Extra-Terrestrial (Atari)","high"],["True Love","high"],["Tamagotchi","high"],["Persona 3","high"],["Touhou: Embodiment of Scarlet Devil","high"],["Cotton: Fantastic Night Dreams","high"],["Shin Megami Tensei III: Nocturne","high"],["Super Robot Taisen OG Saga: Endless Frontier","medium"],["Nioh 2","high"],["Kingdom Hearts","high"],["Doki Doki Literature Club","high"],["Hyperdimension Neptunia Re;Birth1","high"],["Final Fantasy VII","high"],["Yakuza","high"],["Xenoblade Chronicles 2","high"],["NieR: Automata","high"],["Etrian Odyssey III: The Drowned City","high"],["Idol Showdown","high"],["Max Payne","high"],["I Have No Mouth, and I Must Scream","high"],["E.Y.E: Divine Cybermancy","high"],["Deus Ex","high"],["Dungeon Keeper","medium"],["The Wonderful 101","high"],["Wario: Master of Disguise","high"],["Dwarf Fortress","high"],["Tyrone vs Cops","high"],["Super Mario 64","high"],["Metal Gear Solid 3: Snake Eater","high"],["Postal 2","high"],["Hatred","high"],["Bernd und das Raetsel um Unteralterbach","medium"],["Baba Is You","high"],["Bonk's Adventure","high"],["The Croods: Prehistoric Party!","high"],["Unidentified pixel game (man with a hoe)","low"],["Joe & Mac","high"],["Rocko's Quest","high"],["Dino Den","medium"],["ARK: Survival Evolved","high"],["Conan Exiles","high"],["Far Cry Primal","high"],["Adventure Island","high"],["Caveman Craig","high"],["7 Grand Dad","high"],["The Flintstones: Dino Lost in Bedrock","high"],["Sakuna: Of Rice and Ruin","high"],["Valheim","high"]]};
+const GLOSS = {"columns": {"Soul": {"meaning": "Made with heart and charm. From the 'soul vs. soulless' meme, where old versions of things have soul and new polished ones don't."}, "Core": {"meaning": "The core, defining game for its kind of player. Guess: the one that fans of the row would call essential."}, "Pilled": {"meaning": "A game that converts you into a fan of something. From 'red-pilled' (The Matrix): being 'pilled' on X means you now believe in X."}, "Kino": {"meaning": "Great and artful, like good cinema. 'Kino' is German for cinema; 4chan uses it as high praise."}, "Spicy": {"meaning": "Spicy: games known for sexual content or fanservice."}, "Fun": {"meaning": "Just fun to play."}, "Cringe": {"meaning": "Embarrassing to like, or embarrassing in itself."}, "Reddit": {"meaning": "Loved by Reddit. On 4chan this is an insult: safe, smug, crowd-pleasing taste."}, "Slop": {"meaning": "Low-effort, mass-produced content made to be consumed, not loved."}, "Nostalgia": {"meaning": "Liked mostly because people played it as kids."}, "Ludo": {"meaning": "Gameplay first. From 'ludo' (Latin for 'I play'); /v/ uses it for games loved for how they play, the opposite of 'kino' story games."}, "Humor": {"meaning": "Funny, on purpose or by accident."}, "Trash": {"meaning": "Trash: plain bad games."}, "Cute": {"meaning": "Cute: games built around cute, young-looking anime girls."}, "FOTM": {"meaning": "Flavor of the month: hyped for a short time, then dropped."}}, "rows": {"Artificial": {"meaning": "Guess: 'artificial difficulty', games that are hard on purpose (Dark Souls III, Noita, Factorio)."}, "Fake": {"meaning": "Guess: games with fake promises or fake fans (Star Citizen, the Mass Effect 3 ending, Metal Gear Solid V's missing chapter)."}, "Forced": {"meaning": "Pushed hard by fans or marketing until it felt forced, like a 'forced meme'."}, "Cringe": {"meaning": "Embarrassing games, or games with embarrassing fans."}, "Honest": {"meaning": "No pretending: the game is exactly what it says it is."}, "Kino": {"meaning": "Artful and cinematic, high praise on /v/."}, "Ludo": {"meaning": "Loved for deep gameplay and mechanics."}, "Liminal": {"meaning": "Eerie, empty, in-between places. From 'liminal spaces', photos of empty malls and hallways that feel wrong."}, "Trans-coded": {"meaning": "Trans-coded: games known for trans themes, trans creators or a big trans fanbase (Celeste, Omori, Ultrakill)."}, "Mainstream": {"meaning": "Mainstream: big-budget games for the mass market, bought by people who buy whatever is advertised."}, "Zoomer": {"meaning": "Games for Gen Z (born about 1997 to 2012)."}, "Boomer": {"meaning": "Old-school games for older players (on the internet, 'boomer' means anyone old)."}, "Weeb": {"meaning": "Games for big fans of Japanese anime and culture. From 'weeaboo'."}, "Based": {"meaning": "Bold and unapologetic, admired for not caring what people think."}, "Grug": {"meaning": "Caveman games. 'Grug' is a meme caveman who speaks in simple words."}}};
+const ROWS = DATA.rows, COLS = DATA.cols, GAMES = DATA.games; // games[r*15+c] = [title, confidence]
+const N = ROWS.length * COLS.length;
+const picked = new Uint8Array(N);
+const $ = id => document.getElementById(id);
+
+function buildGrid() {
+  const g = $("grid"); g.innerHTML = "";
+  const corner = document.createElement("div"); corner.className = "corner"; g.appendChild(corner);
+  COLS.forEach(c => { const d = document.createElement("div"); d.className = "colhead"; d.dataset.l = c; g.appendChild(d); });
+  ROWS.forEach((r, ri) => {
+    const h = document.createElement("div"); h.className = "rowhead"; h.dataset.l = r; g.appendChild(h);
+    COLS.forEach((c, ci) => {
+      const i = ri * COLS.length + ci, [t, conf] = GAMES[i];
+      const d = document.createElement("div");
+      d.className = "cell"; d.tabIndex = 0; d.dataset.i = i; d.setAttribute("role", "checkbox");
+      d.innerHTML = `<span class="t"></span><span class="ctag" data-l="${c}"></span>`;
+      d.querySelector(".t").textContent = t + (conf === "low" ? " (?)" : "");
+      g.appendChild(d);
+    });
+  });
+  relabel(); paint();
+}
+function relabel() {
+  document.querySelectorAll("[data-l]").forEach(e => e.textContent = e.dataset.l);
+  $("gloss").innerHTML = "";
+  [["Columns", "A column says why people play a game.", COLS, GLOSS.columns], ["Rows", "A row says what kind of game it is.", ROWS, GLOSS.rows]].forEach(([title, line, labels, src]) => {
+    const h = document.createElement("h3"), p = document.createElement("p"), dl = document.createElement("dl");
+    h.textContent = title; p.textContent = line;
+    labels.forEach(l => {
+      const g = src[l]; if (!g) return;
+      const dt = document.createElement("dt"), dd = document.createElement("dd");
+      dt.textContent = l;
+      dd.textContent = g.meaning;
+      dl.append(dt, dd);
+    });
+    $("gloss").append(h, p, dl);
+  });
+  if ($("results").classList.contains("show")) results();
+}
+const CELLS = () => [...document.querySelectorAll(".cell")];
+function paint() {
+  document.querySelectorAll(".cell").forEach(e => {
+    const on = !!picked[e.dataset.i]; e.classList.toggle("on", on); e.setAttribute("aria-checked", on);
+  });
+  const n = picked.reduce((a, b) => a + b, 0);
+  $("cn").textContent = n;
+  $("go").disabled = n < 5;
+  $("go").textContent = n >= 5 ? "Results" : `Pick ${5 - n} more`;
+}
+function toggle(e) {
+  const cell = e.target.closest(".cell"); if (!cell) return;
+  if (shared) exitShared(false);
+  const i = +cell.dataset.i; picked[i] ^= 1; paint(); save();
+}
+
+// Roving tabindex: one cell is in the tab order, arrow keys move between cells
+let rover = null;
+const visible = c => !c.classList.contains("hidden");
+function setRover(c) { CELLS().forEach(x => x.tabIndex = -1); c.tabIndex = 0; rover = c; }
+function move(cell, key) {
+  const all = CELLS(), vis = all.filter(visible), phone = matchMedia("(max-width: 900px)").matches;
+  let t = null;
+  if (key === "Home") t = vis[0];
+  else if (key === "End") t = vis[vis.length - 1];
+  else if (key === "ArrowLeft" || key === "ArrowRight") {
+    const d = key === "ArrowLeft" ? -1 : 1;
+    for (let j = +cell.dataset.i + d; j >= 0 && j < N; j += d) if (visible(all[j])) { t = all[j]; break; }
+  } else {
+    const d = key === "ArrowUp" ? -1 : 1;
+    if (phone) t = vis[vis.indexOf(cell) + d * 3];
+    else for (let j = +cell.dataset.i + d * COLS.length; j >= 0 && j < N; j += d * COLS.length) if (visible(all[j])) { t = all[j]; break; }
+  }
+  if (t) { setRover(t); t.focus(); }
+}
+$("grid").addEventListener("click", toggle);
+$("grid").addEventListener("focusin", e => { const c = e.target.closest(".cell"); if (c && c !== rover) setRover(c); });
+$("grid").addEventListener("keydown", e => {
+  const cell = e.target.closest(".cell"); if (!cell) return;
+  if (e.key === " " || e.key === "Enter") { e.preventDefault(); toggle(e); }
+  else if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"].includes(e.key)) { e.preventDefault(); move(cell, e.key); }
+});
+
+$("q").addEventListener("input", () => {
+  const q = $("q").value.trim().toLowerCase();
+  const cells = CELLS();
+  cells.forEach(e => e.classList.toggle("hidden", !!q && !GAMES[e.dataset.i][0].toLowerCase().includes(q)));
+  document.querySelectorAll(".rowhead").forEach((h, ri) => {
+    h.classList.toggle("hidden", cells.slice(ri * COLS.length, (ri + 1) * COLS.length).every(c => c.classList.contains("hidden")));
+  });
+  if (rover && !visible(rover)) { const f = cells.find(visible); if (f) setRover(f); }
+});
+$("clear").addEventListener("click", () => { if (shared) exitShared(false); picked.fill(0); paint(); save(); $("results").classList.remove("show"); });
+$("go").addEventListener("click", () => { results(); $("results").scrollIntoView({ behavior: "smooth" }); });
+
+// Shared view: someone else's picks, shown at the top, never saved here
+let shared = false;
+function loadSaved() {
+  picked.fill(0);
+  try { const s = localStorage.getItem("gcq-picks"); if (s) decode(s); } catch (e) {}
+}
+function enterShared() {
+  shared = true;
+  document.body.classList.add("shared");
+  $("sharedbar").hidden = false;
+  document.querySelector("main").prepend($("results"));
+  results(); window.scrollTo(0, 0);
+}
+function exitShared(scrollTop) {
+  shared = false;
+  document.body.classList.remove("shared");
+  history.replaceState(null, "", location.pathname + location.search);
+  loadSaved();
+  $("sharedbar").hidden = true;
+  $("results").classList.remove("show");
+  $("grid").after($("results"));
+  paint();
+  if (scrollTop) window.scrollTo(0, 0);
+}
+$("mine").addEventListener("click", () => exitShared(true));
+
+// Selection <-> short code in the link (#p=...), so a shared link shows that person's picks
+function encode() {
+  const bytes = new Uint8Array(Math.ceil(N / 8));
+  picked.forEach((v, i) => { if (v) bytes[i >> 3] |= 1 << (i & 7); });
+  return btoa(String.fromCharCode(...bytes)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+function decode(s) {
+  try {
+    const b = atob(s.replace(/-/g, "+").replace(/_/g, "/"));
+    for (let i = 0; i < N; i++) picked[i] = (b.charCodeAt(i >> 3) >> (i & 7)) & 1;
+    return true;
+  } catch (e) { return false; }
+}
+function save() { if (shared) return; try { localStorage.setItem("gcq-picks", encode()); } catch (e) {} }
+
+function shares(byRow) {
+  const outer = byRow ? ROWS : COLS, inner = byRow ? COLS : ROWS;
+  return outer.map((l, a) => {
+    let n = 0;
+    inner.forEach((_, b) => { n += picked[byRow ? a * COLS.length + b : b * COLS.length + a]; });
+    return { l, n, p: n / inner.length };
+  });
+}
+function best(list) { return [...list].sort((x, y) => y.n - x.n)[0]; }
+function bars(el, list) {
+  el.innerHTML = "";
+  list.forEach(x => {
+    const tr = document.createElement("tr");
+    tr.title = `${x.l}: ${x.n} of 15 played`;
+    tr.innerHTML = `<td class="lbl"></td><td><div class="track"><div class="fill"></div></div></td><td class="val"></td>`;
+    tr.querySelector(".lbl").textContent = x.l;
+    tr.querySelector(".fill").style.width = (x.p * 100) + "%";
+    tr.querySelector(".val").textContent = `${x.n} / 15`;
+    el.appendChild(tr);
+  });
+}
+function results() {
+  const n = picked.reduce((a, b) => a + b, 0);
+  const rows = shares(true), cols = shares(false);
+  $("results").classList.add("show");
+  const T = shared
+    ? { are: "They're", your: "Their", you: "they", own: "their" }
+    : { are: "You're", your: "Your", you: "you", own: "your" };
+  $("rtitle").textContent = shared ? "Their results" : "Your results";
+  $("ctitle").textContent = `${T.your} chart`;
+  $("rownote").textContent = `Share of each row ${T.you}'ve played.`;
+  $("colnote").textContent = `Share of each column ${T.you}'ve played.`;
+  $("minnote").textContent = `Each square is one game, laid out like the chart. Filled squares are the ones ${T.you} played.`;
+  $("copyrow").hidden = shared;
+  if (n < 5) {
+    $("verdict").textContent = "Not enough games yet";
+    $("blurb").textContent = "Pick at least 5 games to get a result.";
+  } else {
+    // A winner needs a single top group with at least 2 games
+    const pick = list => { const top = best(list); return list.filter(x => x.n === top.n).length === 1 && top.n >= 2 ? top : null; };
+    const r = pick(rows), c = pick(cols);
+    const first = x => {
+      if (!x) return "";
+      let t = x.meaning.replace(/^[\w-]+: /, "").split(/(?<=\.)\s/)[0].replace(/\.$/, "");
+      if (/^[A-Z][a-z]/.test(t)) t = t[0].toLowerCase() + t.slice(1);
+      return t;
+    };
+    const line = (x, kind, gl) => x
+      ? `More of what ${T.you} played sits in the ${x.l} ${kind} than in any other.${gl[x.l] ? ` ${x.l} means ${first(gl[x.l])}.` : ""}`
+      : `${T.your} games are spread evenly across ${kind}s, with no single favourite.`;
+    const art = w => (/^[AEIOU]/i.test(w) || w === "Honest") ? "an" : "a";
+    const cn = c && c.l, rn = r && r.l;
+    $("verdict").textContent = !r && !c ? `${T.are} a bit of everything`
+      : c && r ? `${T.are} ${art(cn)} ${cn} ${rn} gamer`
+      : `${T.are} a mostly ${cn || rn} gamer`;
+    $("blurb").textContent = `${line(c, "column", GLOSS.columns)} ${line(r, "row", GLOSS.rows)}`;
+  }
+  const rowsPlayed = rows.filter(x => x.n > 0).length, colsPlayed = cols.filter(x => x.n > 0).length;
+  $("stats").innerHTML = "";
+  [[`${n}`, "games played"], [`${Math.round(n / N * 100)}%`, "of the chart"], [`${rowsPlayed} / 15`, "rows touched"], [`${colsPlayed} / 15`, "columns touched"]]
+    .forEach(([v, k]) => { const d = document.createElement("div"); d.className = "stat"; d.innerHTML = `<div class="n"></div><div class="muted"></div>`; d.firstChild.textContent = v; d.lastChild.textContent = k; $("stats").appendChild(d); });
+  bars($("rowbars"), rows); bars($("colbars"), cols);
+  $("mini").innerHTML = "";
+  picked.forEach(v => { const s = document.createElement("span"); if (v) s.className = "on"; $("mini").appendChild(s); });
+  if (!shared) history.replaceState(null, "", "#p=" + encode());
+}
+if (navigator.share) $("copy").textContent = "Share my results";
+$("copy").addEventListener("click", async () => {
+  if (!shared) history.replaceState(null, "", "#p=" + encode());
+  if (navigator.share) {
+    try { await navigator.share({ title: document.title, text: "My result on the gamer chart", url: location.href }); return; }
+    catch (e) { if (e && e.name === "AbortError") return; }
+  }
+  try { await navigator.clipboard.writeText(location.href); $("copied").textContent = "Copied."; }
+  catch (e) { $("copied").textContent = "Copy this: " + location.href; }
+});
+
+// Start: a shared link wins, then this browser's saved picks
+const m = location.hash.match(/p=([A-Za-z0-9_-]+)/);
+let fromLink = false;
+if (m) fromLink = decode(m[1]);
+else { try { const s = localStorage.getItem("gcq-picks"); if (s) decode(s); } catch (e) {} }
+buildGrid();
+setRover(CELLS()[0]);
+if (fromLink) enterShared();
+</script>
+</body>
+</html>

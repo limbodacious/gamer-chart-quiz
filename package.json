@@ -1,0 +1,12 @@
+{
+  "name": "gamer-chart-quiz",
+  "private": true,
+  "scripts": {
+    "test": "html-validate index.html && playwright test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.0",
+    "html-validate": "^11.29.0"
+  }
+}

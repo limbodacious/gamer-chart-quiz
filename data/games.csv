@@ -1,0 +1,226 @@
+row,column,title,confidence
+Artificial,Soul,Dark Souls III,high
+Artificial,Core,Armored Core,high
+Artificial,Pilled,Factorio,high
+Artificial,Kino,Noita,high
+Artificial,Spicy,Sexchess,high
+Artificial,Fun,Zachtronics Solitaire Collection,high
+Artificial,Cringe,Needy Streamer Overload,medium
+Artificial,Reddit,YIIK: A Postmodern RPG,high
+Artificial,Slop,WarioWare,high
+Artificial,Nostalgia,Hypnospace Outlaw,high
+Artificial,Ludo,El Shaddai: Ascension of the Metatron,high
+Artificial,Humor,Cory in the House,high
+Artificial,Trash,Yurukill: The Calumniation Games,high
+Artificial,Cute,Pragmata,high
+Artificial,FOTM,MultiVersus,high
+Fake,Soul,R-Type Final 2,high
+Fake,Core,"Ed, Edd n Eddy (game)",medium
+Fake,Pilled,Metal Gear Solid 2: Sons of Liberty,high
+Fake,Kino,Metal Gear Solid V: The Phantom Pain,high
+Fake,Spicy,Street Fighter 6,high
+Fake,Fun,Dota 2,high
+Fake,Cringe,Star Citizen,high
+Fake,Reddit,Mother 3,high
+Fake,Slop,Bleach: Dark Souls,high
+Fake,Nostalgia,"Warhammer 40,000: Boltgun",high
+Fake,Ludo,Mass Effect 3,high
+Fake,Humor,Jackbox Games,high
+Fake,Trash,War Thunder,high
+Fake,Cute,Fire Emblem Awakening,high
+Fake,FOTM,Fall Guys,high
+Forced,Soul,Super Mario Bros. Wonder,high
+Forced,Core,Crisis Core: Final Fantasy VII,high
+Forced,Pilled,The Binding of Isaac: Rebirth,high
+Forced,Kino,Ghost of Tsushima,high
+Forced,Spicy,Helltaker,high
+Forced,Fun,Doom Eternal,high
+Forced,Cringe,Cat Girl Without Salad: Amuse-Bouche,high
+Forced,Reddit,High on Life,high
+Forced,Slop,Horizon Zero Dawn,high
+Forced,Nostalgia,Mario & Luigi: Superstar Saga + Bowser's Minions,high
+Forced,Ludo,Vanquish,high
+Forced,Humor,The Last Hero of Nostalgaia,high
+Forced,Trash,Artifact,high
+Forced,Cute,Oneirism,medium
+Forced,FOTM,Shovel Knight,high
+Cringe,Soul,Shadow the Hedgehog,high
+Cringe,Core,Battleborn,high
+Cringe,Pilled,Anonymous;Agony,medium
+Cringe,Kino,DmC: Devil May Cry,high
+Cringe,Spicy,Summertime Saga,high
+Cringe,Fun,Splatoon,high
+Cringe,Cringe,Forspoken,high
+Cringe,Reddit,Borderlands 3,high
+Cringe,Slop,Watch Dogs 2,high
+Cringe,Nostalgia,Robot Unicorn Attack,high
+Cringe,Ludo,Sonic R,high
+Cringe,Humor,Tony Hawk's Underground 2,high
+Cringe,Trash,Redfall,high
+Cringe,Cute,Little Witch Nobeta,high
+Cringe,FOTM,Baldi's Basics Plus,high
+Honest,Soul,Dark Souls,high
+Honest,Core,Pooh's Home Run Derby,high
+Honest,Pilled,Peggle Deluxe,high
+Honest,Kino,Cave Story,high
+Honest,Spicy,Leisure Suit Larry: Magna Cum Laude,high
+Honest,Fun,Tetris,high
+Honest,Cringe,Five Nights at Freddy's,high
+Honest,Reddit,Deep Rock Galactic,high
+Honest,Slop,Halo Wars,high
+Honest,Nostalgia,RollerCoaster Tycoon 2,high
+Honest,Ludo,Rain World,high
+Honest,Humor,"Barkley, Shut Up and Jam: Gaiden",high
+Honest,Trash,Unidentified pixel game (pink figure in a doorway),low
+Honest,Cute,Avalon Code,high
+Honest,FOTM,Transformice,high
+Kino,Soul,Black Souls,high
+Kino,Core,Kino's Journey II (Kino no Tabi II),high
+Kino,Pilled,Lobotomy Corporation,high
+Kino,Kino,The Movies,high
+Kino,Spicy,Phantasmagoria: A Puzzle of Flesh,high
+Kino,Fun,Castlevania: Symphony of the Night,high
+Kino,Cringe,Stranger of Paradise: Final Fantasy Origin,high
+Kino,Reddit,Persona 4 Golden,high
+Kino,Slop,Assassin's Creed IV: Black Flag,high
+Kino,Nostalgia,The Legend of Zelda: Majora's Mask,high
+Kino,Ludo,Dragon's Dogma: Dark Arisen,high
+Kino,Humor,Way of the Samurai 2,high
+Kino,Trash,Kane & Lynch 2: Dog Days,high
+Kino,Cute,Made in Abyss: Binary Star Falling into Darkness,high
+Kino,FOTM,A /v/ chart (joke cell),medium
+Ludo,Soul,Sekiro: Shadows Die Twice,high
+Ludo,Core,Vampire: The Masquerade - Bloodlines,high
+Ludo,Pilled,killer7,high
+Ludo,Kino,UnderRail,high
+Ludo,Spicy,Sengoku Rance,high
+Ludo,Fun,Devil May Cry,high
+Ludo,Cringe,BlazBlue,high
+Ludo,Reddit,Portal 2,high
+Ludo,Slop,Death Stranding,high
+Ludo,Nostalgia,Arcanum: Of Steamworks and Magick Obscura,high
+Ludo,Ludo,Star Wars: Knights of the Old Republic,high
+Ludo,Humor,God Hand,high
+Ludo,Trash,Cruelty Squad,high
+Ludo,Cute,Unidentified Japanese anime collage game,low
+Ludo,FOTM,My Summer Car,high
+Liminal,Soul,Bloodborne,high
+Liminal,Core,Yume Nikki,high
+Liminal,Pilled,Unidentified game (orange logo),low
+Liminal,Kino,Fear & Hunger,high
+Liminal,Spicy,Haydee,high
+Liminal,Fun,Superhot,high
+Liminal,Cringe,The Beginner's Guide,high
+Liminal,Reddit,Liminal Space (game),medium
+Liminal,Slop,Far Cry 3,high
+Liminal,Nostalgia,The Elder Scrolls II: Daggerfall,high
+Liminal,Ludo,F.E.A.R.,high
+Liminal,Humor,The Stanley Parable,high
+Liminal,Trash,Big Rigs: Over the Road Racing,high
+Liminal,Cute,The Citadel,high
+Liminal,FOTM,MyHouse.wad (Doom mod),high
+Trans-coded,Soul,Celeste,high
+Trans-coded,Core,Fallout: New Vegas,high
+Trans-coded,Pilled,Dragon Age: Inquisition,high
+Trans-coded,Kino,NieR Replicant,high
+Trans-coded,Spicy,NEET Girl Date Night,high
+Trans-coded,Fun,Ultrakill,high
+Trans-coded,Cringe,Revolution 60,high
+Trans-coded,Reddit,Omori,high
+Trans-coded,Slop,Final Fantasy XIV Online,high
+Trans-coded,Nostalgia,Gimmick!,high
+Trans-coded,Ludo,Rondo Duo,medium
+Trans-coded,Humor,Goodbye Volcano High,high
+Trans-coded,Trash,Gone Home,high
+Trans-coded,Cute,A Hat in Time,high
+Trans-coded,FOTM,Guilty Gear Strive,high
+Mainstream,Soul,Fable,high
+Mainstream,Core,FIFA 22,high
+Mainstream,Pilled,The Last of Us Part II,high
+Mainstream,Kino,Grand Theft Auto V,high
+Mainstream,Spicy,Fate/Grand Order,high
+Mainstream,Fun,Overwatch,high
+Mainstream,Cringe,Saints Row (2022),high
+Mainstream,Reddit,God of War (2018),high
+Mainstream,Slop,The Legend of Zelda: Tears of the Kingdom,high
+Mainstream,Nostalgia,Pokemon Red,high
+Mainstream,Ludo,Gears of War,high
+Mainstream,Humor,Uncharted: Drake's Fortune,high
+Mainstream,Trash,RAID: Shadow Legends,high
+Mainstream,Cute,Recettear,high
+Mainstream,FOTM,Untitled Goose Game,high
+Zoomer,Soul,Friday Night Funkin',high
+Zoomer,Core,Among Us,high
+Zoomer,Pilled,Roblox,high
+Zoomer,Kino,Metal Gear Rising: Revengeance,high
+Zoomer,Spicy,Neon White,high
+Zoomer,Fun,Rocket League,high
+Zoomer,Cringe,Cyberpunk 2077,high
+Zoomer,Reddit,Apex Legends,high
+Zoomer,Slop,Valorant,high
+Zoomer,Nostalgia,Minecraft,high
+Zoomer,Ludo,Undertale,high
+Zoomer,Humor,VRChat,high
+Zoomer,Trash,Fortnite,high
+Zoomer,Cute,Genshin Impact,high
+Zoomer,FOTM,Pokemon Go,high
+Boomer,Soul,Age of Empires II,high
+Boomer,Core,Quake III Arena,high
+Boomer,Pilled,Return to Castle Wolfenstein,high
+Boomer,Kino,Command & Conquer,high
+Boomer,Spicy,Looking for Love (in Several Wrong Places),high
+Boomer,Fun,Sonic the Hedgehog 2,high
+Boomer,Cringe,Omikron: The Nomad Soul,high
+Boomer,Reddit,Doom (1993),high
+Boomer,Slop,Daikatana,high
+Boomer,Nostalgia,Pong,high
+Boomer,Ludo,Half-Life,high
+Boomer,Humor,The Mystery of the Druids,high
+Boomer,Trash,E.T. the Extra-Terrestrial (Atari),high
+Boomer,Cute,True Love,high
+Boomer,FOTM,Tamagotchi,high
+Weeb,Soul,Persona 3,high
+Weeb,Core,Touhou: Embodiment of Scarlet Devil,high
+Weeb,Pilled,Cotton: Fantastic Night Dreams,high
+Weeb,Kino,Shin Megami Tensei III: Nocturne,high
+Weeb,Spicy,Super Robot Taisen OG Saga: Endless Frontier,medium
+Weeb,Fun,Nioh 2,high
+Weeb,Cringe,Kingdom Hearts,high
+Weeb,Reddit,Doki Doki Literature Club,high
+Weeb,Slop,Hyperdimension Neptunia Re;Birth1,high
+Weeb,Nostalgia,Final Fantasy VII,high
+Weeb,Ludo,Yakuza,high
+Weeb,Humor,Xenoblade Chronicles 2,high
+Weeb,Trash,NieR: Automata,high
+Weeb,Cute,Etrian Odyssey III: The Drowned City,high
+Weeb,FOTM,Idol Showdown,high
+Based,Soul,Max Payne,high
+Based,Core,"I Have No Mouth, and I Must Scream",high
+Based,Pilled,E.Y.E: Divine Cybermancy,high
+Based,Kino,Deus Ex,high
+Based,Spicy,Dungeon Keeper,medium
+Based,Fun,The Wonderful 101,high
+Based,Cringe,Wario: Master of Disguise,high
+Based,Reddit,Dwarf Fortress,high
+Based,Slop,Tyrone vs Cops,high
+Based,Nostalgia,Super Mario 64,high
+Based,Ludo,Metal Gear Solid 3: Snake Eater,high
+Based,Humor,Postal 2,high
+Based,Trash,Hatred,high
+Based,Cute,Bernd und das Raetsel um Unteralterbach,medium
+Based,FOTM,Baba Is You,high
+Grug,Soul,Bonk's Adventure,high
+Grug,Core,The Croods: Prehistoric Party!,high
+Grug,Pilled,Unidentified pixel game (man with a hoe),low
+Grug,Kino,Joe & Mac,high
+Grug,Spicy,Rocko's Quest,high
+Grug,Fun,Dino Den,medium
+Grug,Cringe,ARK: Survival Evolved,high
+Grug,Reddit,Conan Exiles,high
+Grug,Slop,Far Cry Primal,high
+Grug,Nostalgia,Adventure Island,high
+Grug,Ludo,Caveman Craig,high
+Grug,Humor,7 Grand Dad,high
+Grug,Trash,The Flintstones: Dino Lost in Bedrock,high
+Grug,Cute,Sakuna: Of Rice and Ruin,high
+Grug,FOTM,Valheim,high

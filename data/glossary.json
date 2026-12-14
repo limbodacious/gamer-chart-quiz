@@ -1,0 +1,97 @@
+{
+  "_note": "Column and row labels from the /v/ chart. Five labels that were slurs or crude words are renamed. Meanings are common 4chan usage from general knowledge, not checked against a source. Entries marked 'guess' are a best reading of why the chart grouped those games.",
+  "columns": {
+    "Soul": {
+      "meaning": "Made with heart and charm. From the 'soul vs. soulless' meme, where old versions of things have soul and new polished ones don't."
+    },
+    "Core": {
+      "meaning": "The core, defining game for its kind of player. Guess: the one that fans of the row would call essential."
+    },
+    "Pilled": {
+      "meaning": "A game that converts you into a fan of something. From 'red-pilled' (The Matrix): being 'pilled' on X means you now believe in X."
+    },
+    "Kino": {
+      "meaning": "Great and artful, like good cinema. 'Kino' is German for cinema; 4chan uses it as high praise."
+    },
+    "Spicy": {
+      "meaning": "Spicy: games known for sexual content or fanservice."
+    },
+    "Fun": {
+      "meaning": "Just fun to play."
+    },
+    "Cringe": {
+      "meaning": "Embarrassing to like, or embarrassing in itself."
+    },
+    "Reddit": {
+      "meaning": "Loved by Reddit. On 4chan this is an insult: safe, smug, crowd-pleasing taste."
+    },
+    "Slop": {
+      "meaning": "Low-effort, mass-produced content made to be consumed, not loved."
+    },
+    "Nostalgia": {
+      "meaning": "Liked mostly because people played it as kids."
+    },
+    "Ludo": {
+      "meaning": "Gameplay first. From 'ludo' (Latin for 'I play'); /v/ uses it for games loved for how they play, the opposite of 'kino' story games."
+    },
+    "Humor": {
+      "meaning": "Funny, on purpose or by accident."
+    },
+    "Trash": {
+      "meaning": "Trash: plain bad games."
+    },
+    "Cute": {
+      "meaning": "Cute: games built around cute, young-looking anime girls."
+    },
+    "FOTM": {
+      "meaning": "Flavor of the month: hyped for a short time, then dropped."
+    }
+  },
+  "rows": {
+    "Artificial": {
+      "meaning": "Guess: 'artificial difficulty', games that are hard on purpose (Dark Souls III, Noita, Factorio)."
+    },
+    "Fake": {
+      "meaning": "Guess: games with fake promises or fake fans (Star Citizen, the Mass Effect 3 ending, Metal Gear Solid V's missing chapter)."
+    },
+    "Forced": {
+      "meaning": "Pushed hard by fans or marketing until it felt forced, like a 'forced meme'."
+    },
+    "Cringe": {
+      "meaning": "Embarrassing games, or games with embarrassing fans."
+    },
+    "Honest": {
+      "meaning": "No pretending: the game is exactly what it says it is."
+    },
+    "Kino": {
+      "meaning": "Artful and cinematic, high praise on /v/."
+    },
+    "Ludo": {
+      "meaning": "Loved for deep gameplay and mechanics."
+    },
+    "Liminal": {
+      "meaning": "Eerie, empty, in-between places. From 'liminal spaces', photos of empty malls and hallways that feel wrong."
+    },
+    "Trans-coded": {
+      "meaning": "Trans-coded: games known for trans themes, trans creators or a big trans fanbase (Celeste, Omori, Ultrakill)."
+    },
+    "Mainstream": {
+      "meaning": "Mainstream: big-budget games for the mass market, bought by people who buy whatever is advertised."
+    },
+    "Zoomer": {
+      "meaning": "Games for Gen Z (born about 1997 to 2012)."
+    },
+    "Boomer": {
+      "meaning": "Old-school games for older players (on the internet, 'boomer' means anyone old)."
+    },
+    "Weeb": {
+      "meaning": "Games for big fans of Japanese anime and culture. From 'weeaboo'."
+    },
+    "Based": {
+      "meaning": "Bold and unapologetic, admired for not caring what people think."
+    },
+    "Grug": {
+      "meaning": "Caveman games. 'Grug' is a meme caveman who speaks in simple words."
+    }
+  }
+}

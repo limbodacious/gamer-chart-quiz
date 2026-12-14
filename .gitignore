@@ -1,0 +1,14 @@
+# Private notes and the source image (cover art, slurs)
+HANDOFF.md
+log/
+source/
+.env
+*.zip
+__pycache__/
+# Local agent setup (points at private vault paths), test output, npm
+.claude/
+node_modules/
+test-results/
+playwright-report/
+.lighthouseci/
+shots/
