@@ -2,17 +2,29 @@
 from data/games.csv, data/glossary.json and src/template.html.
 Usage: python build.py   (from the project folder). 2026-12-14.
 Why: the CSV and JSON stay the one source of truth; the page and glossary are generated."""
-import csv, json, pathlib
+import base64, csv, json, pathlib
 root = pathlib.Path(__file__).parent
 rows_csv = list(csv.DictReader((root / "data/games.csv").open(encoding="utf-8")))
 rows = list(dict.fromkeys(r["row"] for r in rows_csv))
 cols = list(dict.fromkeys(r["column"] for r in rows_csv))
 assert len(rows_csv) == len(rows) * len(cols) == 225
-games = [[r["title"], r["confidence"]] for r in rows_csv]
+# Include metadata and covers only for exact matches and hand-picked overrides.
+ig_path = root / "data/igdb.json"
+ig = json.loads(ig_path.read_text(encoding="utf-8")) if ig_path.exists() else {}
+def meta(i):
+    r = ig.get(str(i)) or {}
+    if r.get("match") not in ("exact", "override"): return ["", "", ""]
+    return [(r.get("released") or "")[:4], (r.get("genres") or [""])[0], r.get("cover") or ""]
+games = [[r["title"], r["confidence"], *meta(i)] for i, r in enumerate(rows_csv)]
 gl = json.loads((root / "data/glossary.json").read_text(encoding="utf-8"))
 data = json.dumps({"rows": rows, "cols": cols, "games": games}, ensure_ascii=False, separators=(",", ":"))
 html = (root / "src/template.html").read_text(encoding="utf-8")
 assert html.count("/*DATA*/null") == 1 and html.count("/*GLOSS*/null") == 1
+# Inline the Latin subset of Roboto (Apache 2.0) for offline use.
+for w in ("500", "900"):
+    f = root / f"node_modules/@fontsource/roboto/files/roboto-latin-{w}-normal.woff2"
+    assert html.count(f"/*FONT{w}*/") == 1
+    html = html.replace(f"/*FONT{w}*/", base64.b64encode(f.read_bytes()).decode())
 html = html.replace("/*DATA*/null", data).replace("/*GLOSS*/null", json.dumps({"columns": gl["columns"], "rows": gl["rows"]}, ensure_ascii=False))
 (root / "index.html").write_text(html, encoding="utf-8", newline="\n")
 

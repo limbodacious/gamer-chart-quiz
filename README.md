@@ -2,10 +2,10 @@
 
 A one-page quiz built on an old /v/ (4chan video game board) chart. The chart sorts 225 games into a grid: 15 rows for what kind of game or gamer it is, and 15 columns for why people play it. Tap the games you've played, press Results, and the page says which row and column you lean toward, with a bar chart of each.
 
-- Works offline as one file: open `index.html` in any browser.
+- Open `index.html` in any browser. The quiz works offline and shows letter placeholders when cover art is unavailable.
 - Your picks are saved in your browser. **Copy link to my results** puts them in the link (after `#p=`), so a friend who opens it sees your results.
 - Five of the chart's labels were slurs or crude words; they are renamed here. See `GLOSSARY.md` for what every label means.
-- No cover art, only titles. Game names belong to their owners.
+- Game metadata and cover art come from IGDB. Cover images load from IGDB's image server.
 
 ## Files
 
@@ -16,13 +16,14 @@ A one-page quiz built on an old /v/ (4chan video game board) chart. The chart so
 | `data/games.csv` | The 225 games: `row, column, title, confidence` (one row per grid cell) |
 | `data/make_csv.py` | Writes `games.csv` from the hand transcription |
 | `data/glossary.json` | What each label means |
+| `data/igdb.json` | Cached IGDB matches, metadata and cover IDs |
 | `build.py` | Puts the data into the template and writes `index.html` and `GLOSSARY.md` |
 | `GLOSSARY.md` | Every label in plain words |
 
 ## Change something
 
 1. Edit `data/make_csv.py` (a game), `data/glossary.json` (a meaning) or `src/template.html` (the page).
-2. Run `python data/make_csv.py` (only if you changed a game), then `python build.py`.
+2. Run `npm ci` to install the build dependencies. Run `python data/make_csv.py` if you changed a game, then run `python build.py`.
 3. Open `index.html` to check.
 
 ## Data notes
