@@ -3517,9 +3517,30 @@
   "cell": 72,
   "row": "Honest",
   "column": "Trash",
-  "title": "Unidentified pixel game (pink figure in a doorway)",
-  "confidence": "low",
-  "match": "skip"
+  "title": "Don't Shit Your Pants",
+  "confidence": "high",
+  "match": "exact",
+  "igdb_id": 11537,
+  "name": "Don't Shit Your Pants",
+  "url": "https://www.igdb.com/games/dont-shit-your-pants",
+  "released": "2009-02-16",
+  "genres": [
+   "Puzzle",
+   "Adventure",
+   "Indie"
+  ],
+  "themes": [
+   "Comedy"
+  ],
+  "platforms": [
+   "browser"
+  ],
+  "developer": [
+   "Cellar Door Games"
+  ],
+  "popularity": 0,
+  "cover": "co5a7u",
+  "candidates": []
  },
  "73": {
   "cell": 73,
@@ -4282,8 +4303,8 @@
   "cell": 89,
   "row": "Kino",
   "column": "FOTM",
-  "title": "A /v/ chart (joke cell)",
-  "confidence": "medium",
+  "title": "A /v/ chart in miniature",
+  "confidence": "high",
   "match": "skip"
  },
  "90": {
@@ -4954,9 +4975,10 @@
   "cell": 103,
   "row": "Ludo",
   "column": "Cute",
-  "title": "Unidentified Japanese anime collage game",
-  "confidence": "low",
-  "match": "skip"
+  "title": "Youmaen - The Magic Academy of Succubi",
+  "confidence": "high",
+  "match": "none",
+  "candidates": []
  },
  "104": {
   "cell": 104,
@@ -5114,9 +5136,32 @@
   "cell": 107,
   "row": "Liminal",
   "column": "Pilled",
-  "title": "Unidentified game (orange logo)",
-  "confidence": "low",
-  "match": "skip"
+  "title": "GTTOD: Get to the Orange Door",
+  "confidence": "high",
+  "match": "exact",
+  "igdb_id": 134818,
+  "name": "GTTOD: Get to the Orange Door",
+  "url": "https://www.igdb.com/games/gttod-get-to-the-orange-door",
+  "released": "2019-05-30",
+  "genres": [
+   "Shooter",
+   "Adventure",
+   "Indie",
+   "Arcade"
+  ],
+  "themes": [
+   "Action",
+   "Science fiction"
+  ],
+  "platforms": [
+   "PC"
+  ],
+  "developer": [
+   "Andrew Smith"
+  ],
+  "popularity": 0,
+  "cover": "co29py",
+  "candidates": []
  },
  "108": {
   "cell": 108,
@@ -10353,9 +10398,48 @@
   "cell": 212,
   "row": "Grug",
   "column": "Pilled",
-  "title": "Unidentified pixel game (man with a hoe)",
-  "confidence": "low",
-  "match": "skip"
+  "title": "After Egypt",
+  "confidence": "high",
+  "match": "exact",
+  "igdb_id": 206635,
+  "name": "After Egypt",
+  "url": "https://www.igdb.com/games/after-egypt",
+  "released": null,
+  "genres": [],
+  "themes": [],
+  "platforms": [],
+  "developer": [
+   "Terry A. Davis"
+  ],
+  "popularity": 0,
+  "cover": "co4x0s",
+  "candidates": [
+   {
+    "igdb_id": 33003,
+    "name": "Predynastic Egypt",
+    "released": "2016-10-10"
+   },
+   {
+    "igdb_id": 210197,
+    "name": "Mahjongg Mysteries: Ancient Egypt",
+    "released": "2010-05-19"
+   },
+   {
+    "igdb_id": 304666,
+    "name": "100 Egypt Cats",
+    "released": "2025-04-17"
+   },
+   {
+    "igdb_id": 266293,
+    "name": "Egypt Frontiers",
+    "released": "2026-03-12"
+   },
+   {
+    "igdb_id": 106670,
+    "name": "Return of Egypt",
+    "released": "2003-09-24"
+   }
+  ]
  },
  "213": {
   "cell": 213,

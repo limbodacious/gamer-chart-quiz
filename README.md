@@ -1,6 +1,6 @@
 # What kind of gamer are you?
 
-A one-page quiz built on an old /v/ (4chan video game board) chart. The chart sorts 225 games into a grid: 15 rows for what kind of game or gamer it is, and 15 columns for why people play it. Tap the games you've played, press Results, and the page says which row and column you lean toward, with a bar chart of each.
+A one-page quiz built on an old /v/ (4chan video game board) chart. Its 15 rows describe kinds of games or gamers, and its 15 columns describe why people play. Tap the games you've played, press Results, and the page says which row and column you lean toward, with a bar chart of each.
 
 - Open `index.html` in any browser. The quiz works offline and shows letter placeholders when cover art is unavailable.
 - Your picks are saved in your browser. **Copy link to my results** puts them in the link (after `#p=`), so a friend who opens it sees your results.
@@ -13,7 +13,7 @@ A one-page quiz built on an old /v/ (4chan video game board) chart. The chart so
 |---|---|
 | `index.html` | The quiz. Generated: don't edit it by hand |
 | `src/template.html` | The page's layout, style and code |
-| `data/games.csv` | The 225 games: `row, column, title, confidence` (one row per grid cell) |
+| `data/games.csv` | The 225 chart entries with `row, column, title, confidence` (one row per grid cell) |
 | `data/make_csv.py` | Writes `games.csv` from the hand transcription |
 | `data/glossary.json` | What each label means |
 | `data/igdb.json` | Cached IGDB matches, metadata and cover IDs |
@@ -28,5 +28,5 @@ A one-page quiz built on an old /v/ (4chan video game board) chart. The chart so
 
 ## Data notes
 
-- Titles were read from the image by hand. 210 are high confidence, 11 medium, 4 unidentified (shown with "(?)").
+- All 225 entries are identified, with 215 high-confidence and 10 medium-confidence readings. The “Charts?” caption sits outside the grid. Kino × FOTM shows a miniature of the chart itself, directly above My Summer Car.
 - Source: posted on X by @Everice15 on 2026-12-14, who said it came from /v/ "like 2022". It can't be older than mid-2023: it includes *Super Mario Bros. Wonder*, whose box art was first shown in June 2023.
