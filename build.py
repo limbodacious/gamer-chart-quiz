@@ -11,10 +11,15 @@ assert len(rows_csv) == len(rows) * len(cols) == 225
 # Include metadata and covers only for exact matches and hand-picked overrides.
 ig_path = root / "data/igdb.json"
 ig = json.loads(ig_path.read_text(encoding="utf-8")) if ig_path.exists() else {}
+# Tiles show one genre. Select it by IGDB game ID when the first tag is misleading.
+display_genres = {
+    37151: "Role-playing (RPG)",  # Mario & Luigi: Superstar Saga + Bowser's Minions
+}
 def meta(i):
     r = ig.get(str(i)) or {}
     if r.get("match") not in ("exact", "override"): return ["", "", ""]
-    return [(r.get("released") or "")[:4], (r.get("genres") or [""])[0], r.get("cover") or ""]
+    genre = display_genres.get(r.get("igdb_id"), (r.get("genres") or [""])[0])
+    return [(r.get("released") or "")[:4], genre, r.get("cover") or ""]
 games = [[r["title"], r["confidence"], *meta(i)] for i, r in enumerate(rows_csv)]
 gl = json.loads((root / "data/glossary.json").read_text(encoding="utf-8"))
 data = json.dumps({"rows": rows, "cols": cols, "games": games}, ensure_ascii=False, separators=(",", ":"))

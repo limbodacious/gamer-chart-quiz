@@ -102,6 +102,9 @@ test("tiles show year and genre small under the title", async ({ page }) => {
   await expect(first.locator(".t")).toHaveText("Dark Souls III");
   await expect(first.locator(".m")).toContainText(/\d{4}/);
   await shot(page, "1-tiles-picked");
+  await goRow(page, 2);
+  const superstar = page.locator(".cell").filter({ hasText: "Mario & Luigi: Superstar Saga" });
+  await expect(superstar.locator(".m")).toHaveText("2017 · Role-playing (RPG)");
 });
 
 test("covers have a fallback when the image is unavailable", async ({ page }) => {
