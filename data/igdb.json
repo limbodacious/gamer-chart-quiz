@@ -214,9 +214,26 @@
   "cell": 4,
   "row": "Artificial",
   "column": "Spicy",
-  "title": "Sexchess",
+  "title": "Sex Chess",
   "confidence": "high",
-  "match": "null",
+  "match": "override",
+  "igdb_id": 202535,
+  "name": "Sex Chess",
+  "url": "https://www.igdb.com/games/sex-chess",
+  "released": "2022-11-10",
+  "genres": [
+   "Strategy",
+   "Indie"
+  ],
+  "themes": [],
+  "platforms": [
+   "PC"
+  ],
+  "developer": [
+   "Evil Boobs Cult"
+  ],
+  "popularity": null,
+  "cover": "co5kxu",
   "candidates": []
  },
  "5": {
@@ -1477,46 +1494,31 @@
   "cell": 31,
   "row": "Forced",
   "column": "Core",
-  "title": "Crisis Core: Final Fantasy VII",
+  "title": "Crisis Core: Final Fantasy VII - Reunion",
   "confidence": "high",
-  "match": "exact",
-  "igdb_id": 2407,
-  "name": "Crisis Core: Final Fantasy VII",
-  "url": "https://www.igdb.com/games/crisis-core-final-fantasy-vii",
-  "released": "2007-09-13",
+  "match": "override",
+  "igdb_id": 205201,
+  "name": "Crisis Core: Final Fantasy VII - Reunion",
+  "url": "https://www.igdb.com/games/crisis-core-final-fantasy-vii-reunion",
+  "released": "2022-12-13",
   "genres": [
-   "Role-playing (RPG)",
-   "Adventure"
+   "Role-playing (RPG)"
   ],
-  "themes": [
-   "Action",
-   "Science fiction"
-  ],
+  "themes": [],
   "platforms": [
-   "PSP"
+   "PC",
+   "PS4",
+   "PS5",
+   "Switch",
+   "XONE",
+   "Series X/S"
   ],
   "developer": [
-   "Square Enix Product Development Division 1"
+   "Square Enix"
   ],
-  "popularity": 176,
-  "cover": "co1trb",
-  "candidates": [
-   {
-    "igdb_id": 205201,
-    "name": "Crisis Core: Final Fantasy VII - Reunion",
-    "released": "2022-12-13"
-   },
-   {
-    "igdb_id": 141504,
-    "name": "Crisis Core: Final Fantasy VII - Collector's Edition",
-    "released": "2008-06-20"
-   },
-   {
-    "igdb_id": 220439,
-    "name": "Crisis Core: Final Fantasy VII: Reunion - Digital Deluxe Edition",
-    "released": "2022-12-13"
-   }
-  ]
+  "popularity": null,
+  "cover": "cobjb3",
+  "candidates": []
  },
  "32": {
   "cell": 32,
@@ -2097,21 +2099,26 @@
   "cell": 43,
   "row": "Forced",
   "column": "Cute",
-  "title": "Oneirism",
-  "confidence": "medium",
-  "match": "null",
-  "url": "https://www.igdb.com/games/oneiric",
-  "released": "2024-01-04",
+  "title": "Onirism",
+  "confidence": "high",
+  "match": "override",
+  "igdb_id": 77590,
+  "name": "Onirism",
+  "url": "https://www.igdb.com/games/onirism",
+  "released": "2025-10-23",
   "genres": [
-   "Adventure"
+   "Adventure",
+   "Indie"
   ],
   "themes": [],
   "platforms": [
    "PC"
   ],
-  "developer": [],
-  "popularity": 0,
-  "cover": "co7q3z",
+  "developer": [
+   "Crimson Tales"
+  ],
+  "popularity": null,
+  "cover": "exp2pxvm6drpfuunuywb",
   "candidates": []
  },
  "44": {
@@ -3144,49 +3151,25 @@
   "column": "Fun",
   "title": "Tetris",
   "confidence": "high",
-  "match": "exact",
-  "igdb_id": 280940,
+  "match": "override",
+  "igdb_id": 8197,
   "name": "Tetris",
-  "url": "https://www.igdb.com/games/tetris--35",
-  "released": "2020-01-22",
+  "url": "https://www.igdb.com/games/tetris",
+  "released": "1989-11",
   "genres": [
-   "Puzzle"
+   "Puzzle",
+   "Arcade"
   ],
   "themes": [],
   "platforms": [
-   "Android",
-   "iOS"
+   "NES"
   ],
-  "developer": [],
-  "popularity": 0,
-  "cover": "co7jml",
-  "candidates": [
-   {
-    "igdb_id": 281168,
-    "name": "Tetris",
-    "released": "2003-12-31"
-   },
-   {
-    "igdb_id": 283361,
-    "name": "Tetris",
-    "released": "2008-12-31"
-   },
-   {
-    "igdb_id": 310995,
-    "name": "Tetris",
-    "released": "2020-09-22"
-   },
-   {
-    "igdb_id": 287892,
-    "name": "Tetris",
-    "released": "2008-12-31"
-   },
-   {
-    "igdb_id": 326807,
-    "name": "Tetris",
-    "released": "2024-12-01"
-   }
-  ]
+  "developer": [
+   "Nintendo"
+  ],
+  "popularity": null,
+  "cover": "co2ufk",
+  "candidates": []
  },
  "66": {
   "cell": 66,
@@ -4557,59 +4540,25 @@
   "column": "Fun",
   "title": "Devil May Cry",
   "confidence": "high",
-  "match": "exact",
-  "igdb_id": 222654,
+  "match": "override",
+  "igdb_id": 134,
   "name": "Devil May Cry",
-  "url": "https://www.igdb.com/games/devil-may-cry--1",
-  "released": "2012-03-22",
+  "url": "https://www.igdb.com/games/devil-may-cry",
+  "released": "2001-08-23",
   "genres": [
-   "Hack and slash/Beat 'em up",
+   "Hack and slash",
    "Adventure"
   ],
-  "themes": [
-   "Action",
-   "Fantasy"
-  ],
+  "themes": [],
   "platforms": [
-   "PS3",
-   "PS4",
-   "PC",
-   "X360",
-   "XONE",
-   "Switch"
+   "PS2"
   ],
   "developer": [
    "Capcom Production Studio 4"
   ],
-  "popularity": 54,
-  "cover": "co5tkk",
-  "candidates": [
-   {
-    "igdb_id": 338320,
-    "name": "Devil May Cry",
-    "released": null
-   },
-   {
-    "igdb_id": 302713,
-    "name": "Devil May Cry",
-    "released": "2008-12-31"
-   },
-   {
-    "igdb_id": 1254,
-    "name": "DmC: Devil May Cry",
-    "released": "2013-01-15"
-   },
-   {
-    "igdb_id": 135,
-    "name": "Devil May Cry 2",
-    "released": "2003-01-25"
-   },
-   {
-    "igdb_id": 76253,
-    "name": "Devil May Cry 5",
-    "released": "2019-03-08"
-   }
-  ]
+  "popularity": null,
+  "cover": "co9ck7",
+  "candidates": []
  },
  "96": {
   "cell": 96,
@@ -4977,7 +4926,7 @@
   "column": "Cute",
   "title": "Youmaen - The Magic Academy of Succubi",
   "confidence": "high",
-  "match": "none",
+  "match": "null",
   "candidates": []
  },
  "104": {
@@ -5630,56 +5579,53 @@
   "column": "Cute",
   "title": "The Citadel",
   "confidence": "high",
-  "match": "exact",
-  "igdb_id": 184356,
+  "match": "override",
+  "igdb_id": 58820,
   "name": "The Citadel",
-  "url": "https://www.igdb.com/games/the-citadel--2",
-  "released": "2018-03-24",
+  "url": "https://www.igdb.com/games/the-citadel",
+  "released": "2020-08-05",
   "genres": [
-   "Puzzle"
+   "Shooter",
+   "Indie"
   ],
   "themes": [],
   "platforms": [
-   "browser"
+   "PC"
   ],
-  "developer": [],
-  "popularity": 0,
-  "cover": "coabme",
-  "candidates": [
-   {
-    "igdb_id": 173934,
-    "name": "Rog Citadel XV",
-    "released": "2021-01-12"
-   },
-   {
-    "igdb_id": 69178,
-    "name": "Lords of Midnight: The Citadel",
-    "released": "1995-12-31"
-   },
-   {
-    "igdb_id": 58820,
-    "name": "The Citadel",
-    "released": "2020-08-05"
-   },
-   {
-    "igdb_id": 240713,
-    "name": "Citadel Anew",
-    "released": "2025-09-15"
-   },
-   {
-    "igdb_id": 410470,
-    "name": "Citadel Zero",
-    "released": "2026-07-17"
-   }
-  ]
+  "developer": [
+   "doekuramori"
+  ],
+  "popularity": null,
+  "cover": "co4348",
+  "candidates": []
  },
  "119": {
   "cell": 119,
   "row": "Liminal",
   "column": "FOTM",
-  "title": "MyHouse.wad (Doom mod)",
+  "title": "MyHouse.wad (Doom II mod)",
   "confidence": "high",
-  "match": "null",
+  "match": "override",
+  "igdb_id": 241647,
+  "name": "My House",
+  "url": "https://www.igdb.com/games/my-house",
+  "released": "2023-03-03",
+  "genres": [
+   "Shooter",
+   "Puzzle",
+   "Adventure"
+  ],
+  "themes": [],
+  "platforms": [
+   "Linux",
+   "PC",
+   "Mac"
+  ],
+  "developer": [
+   "Veddge"
+  ],
+  "popularity": null,
+  "cover": "co6hoh",
   "candidates": []
  },
  "120": {
@@ -6153,50 +6099,25 @@
   "column": "Nostalgia",
   "title": "Gimmick!",
   "confidence": "high",
-  "match": "exact",
-  "igdb_id": 415500,
-  "name": "Gimmick",
-  "url": "https://www.igdb.com/games/gimmick",
-  "released": "2024-04-18",
+  "match": "override",
+  "igdb_id": 6546,
+  "name": "Mr. Gimmick",
+  "url": "https://www.igdb.com/games/mr-gimmick",
+  "released": "1992-01-31",
   "genres": [
+   "Platform",
    "Adventure"
   ],
-  "themes": [
-   "Horror"
-  ],
+  "themes": [],
   "platforms": [
-   "PC"
+   "NES"
   ],
-  "developer": [],
-  "popularity": 0,
-  "cover": "cocs9r",
-  "candidates": [
-   {
-    "igdb_id": 306562,
-    "name": "Gimmick! 2",
-    "released": "2024-09-05"
-   },
-   {
-    "igdb_id": 6546,
-    "name": "Mr. Gimmick",
-    "released": "1992-01-31"
-   },
-   {
-    "igdb_id": 176001,
-    "name": "Gimmick Land: Tomato Atama no Himitsu",
-    "released": null
-   },
-   {
-    "igdb_id": 45862,
-    "name": "Elemental Gimmick Gear",
-    "released": "1999-05-27"
-   },
-   {
-    "igdb_id": 161368,
-    "name": "Catman: Gimmick Action Game",
-    "released": null
-   }
-  ]
+  "developer": [
+   "Sunsoft"
+  ],
+  "popularity": null,
+  "cover": "co6hsx",
+  "candidates": []
  },
  "130": {
   "cell": 130,
@@ -9998,55 +9919,25 @@
   "column": "Nostalgia",
   "title": "Super Mario 64",
   "confidence": "high",
-  "match": "exact",
-  "igdb_id": 229245,
+  "match": "override",
+  "igdb_id": 1074,
   "name": "Super Mario 64",
-  "url": "https://www.igdb.com/games/super-mario-64--2",
-  "released": "2020-09-18",
+  "url": "https://www.igdb.com/games/super-mario-64",
+  "released": "1996-06-23",
   "genres": [
    "Platform",
    "Adventure"
   ],
-  "themes": [
-   "Action",
-   "Sandbox",
-   "Kids"
-  ],
+  "themes": [],
   "platforms": [
-   "Switch"
+   "N64"
   ],
   "developer": [
-   "Nintendo Entertainment Analysis & Development"
+   "Nintendo EAD"
   ],
-  "popularity": 13,
-  "cover": "co5wv6",
-  "candidates": [
-   {
-    "igdb_id": 175964,
-    "name": "Super Mario 64 2",
-    "released": null
-   },
-   {
-    "igdb_id": 132642,
-    "name": "Super Mario 64: Shindou Pak Taiou Version",
-    "released": "1997-07-18"
-   },
-   {
-    "igdb_id": 307319,
-    "name": "Super Mario 64 Port: PSP Port of PC",
-    "released": null
-   },
-   {
-    "igdb_id": 144163,
-    "name": "Super Mario 64 FPS",
-    "released": "2020-12-04"
-   },
-   {
-    "igdb_id": 307318,
-    "name": "Super Mario 64 Port",
-    "released": null
-   }
-  ]
+  "popularity": null,
+  "cover": "co721v",
+  "candidates": []
  },
  "205": {
   "cell": 205,
@@ -10224,7 +10115,7 @@
   "cell": 208,
   "row": "Based",
   "column": "Cute",
-  "title": "Bernd und das Raetsel um Unteralterbach",
+  "title": "Bernd und das Rätsel um Unteralterbach",
   "confidence": "medium",
   "match": "null",
   "candidates": []
@@ -10751,54 +10642,29 @@
   "column": "Nostalgia",
   "title": "Adventure Island",
   "confidence": "high",
-  "match": "exact",
-  "igdb_id": 141679,
-  "name": "Adventure Island",
-  "url": "https://www.igdb.com/games/adventure-island--2",
-  "released": "1992-02-01",
+  "match": "override",
+  "igdb_id": 4594,
+  "name": "Hudson's Adventure Island",
+  "url": "https://www.igdb.com/games/hudsons-adventure-island",
+  "released": "1986-09-12",
   "genres": [
    "Platform",
    "Adventure"
   ],
-  "themes": [
-   "Action"
-  ],
+  "themes": [],
   "platforms": [
+   "NES",
+   "Wii",
    "3DS",
-   "Game Boy"
+   "Wii U",
+   "Famicom"
   ],
   "developer": [
-   "Now Production"
+   "Hudson Soft"
   ],
-  "popularity": 7,
-  "cover": "co79zw",
-  "candidates": [
-   {
-    "igdb_id": 100068,
-    "name": "Adventure Island",
-    "released": "2013-05-25"
-   },
-   {
-    "igdb_id": 175769,
-    "name": "Island Adventure",
-    "released": null
-   },
-   {
-    "igdb_id": 288198,
-    "name": "Toni Island Adventure",
-    "released": "2025-04-03"
-   },
-   {
-    "igdb_id": 8737,
-    "name": "Adventure Island 3",
-    "released": "1992-07-31"
-   },
-   {
-    "igdb_id": 6471,
-    "name": "Adventure Island II",
-    "released": "1991-02-01"
-   }
-  ]
+  "popularity": null,
+  "cover": "co3z3x",
+  "candidates": []
  },
  "220": {
   "cell": 220,
@@ -10806,17 +10672,17 @@
   "column": "Ludo",
   "title": "Caveman Craig",
   "confidence": "high",
-  "match": "null",
+  "match": "override",
+  "igdb_id": 24045,
+  "name": "Caveman Craig 2: The Tribes of Boggdrop",
   "url": "https://www.igdb.com/games/caveman-craig-2-the-tribes-of-boggdrop",
   "released": "2012-03-01",
   "genres": [
    "Strategy",
-   "Adventure",
-   "Indie"
+   "Indie",
+   "Adventure"
   ],
-  "themes": [
-   "Historical"
-  ],
+  "themes": [],
   "platforms": [
    "PC",
    "Mac"
@@ -10824,7 +10690,7 @@
   "developer": [
    "Parabox Games"
   ],
-  "popularity": 2,
+  "popularity": null,
   "cover": "vfgrtwkpf6yhoxwceyig",
   "candidates": []
  },

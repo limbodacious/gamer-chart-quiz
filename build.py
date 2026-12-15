@@ -1,4 +1,4 @@
-"""build.py - builds index.html (the quiz, one self-contained file) and GLOSSARY.md
+"""build.py - builds index.html (the quiz, served alongside assets/) and GLOSSARY.md
 from data/games.csv, data/glossary.json and src/template.html.
 Usage: python build.py   (from the project folder). 2026-12-14.
 Why: the CSV and JSON stay the one source of truth; the page and glossary are generated."""
@@ -8,21 +8,38 @@ rows_csv = list(csv.DictReader((root / "data/games.csv").open(encoding="utf-8"))
 rows = list(dict.fromkeys(r["row"] for r in rows_csv))
 cols = list(dict.fromkeys(r["column"] for r in rows_csv))
 assert len(rows_csv) == len(rows) * len(cols) == 225
-# Include metadata and covers only for exact matches and hand-picked overrides.
-ig_path = root / "data/igdb.json"
-ig = json.loads(ig_path.read_text(encoding="utf-8")) if ig_path.exists() else {}
+# Preserve the original indices used in saved picks and shared results.
+chart = 89
+assert rows_csv[chart]["title"] == "A /v/ chart in miniature"
+ig = json.loads((root / "data/igdb.json").read_text(encoding="utf-8"))
+for asset in ("chart.jpg", "chimata.png", "youmaen.jpg"):
+    assert (root / "assets" / asset).is_file(), asset
+local = {
+    103: ("2016", "Role-playing (RPG)", "Tokinokogiri"),
+    130: ("2014", "Visual novel", "Tinkle Bell"),
+    208: ("2013", "Visual novel", ""),
+}
 # Tiles show one genre. Select it by IGDB game ID when the first tag is misleading.
 display_genres = {
     37151: "Role-playing (RPG)",  # Mario & Luigi: Superstar Saga + Bowser's Minions
 }
-def meta(i):
-    r = ig.get(str(i)) or {}
-    if r.get("match") not in ("exact", "override"): return ["", "", ""]
+def game(i, cell):
+    title = cell["title"]
+    if i == chart:
+        return dict(title="Original chart")
+    r = ig[str(i)]
+    assert r["title"] == title, i
+    if r["match"] not in ("exact", "override"):
+        year, genre, studio = local[i]
+        return dict(title=title, year=year, genre=genre, studio=studio, platforms="PC")
+    assert r["igdb_id"] and r["cover"] and r["url"], i
     genre = display_genres.get(r.get("igdb_id"), (r.get("genres") or [""])[0])
-    return [(r.get("released") or "")[:4], genre, r.get("cover") or ""]
-games = [[r["title"], r["confidence"], *meta(i)] for i, r in enumerate(rows_csv)]
+    return dict(title=title, year=(r.get("released") or "")[:4], genre=genre,
+                cover=r["cover"], url=r["url"], name=r["name"],
+                studio=", ".join(r["developer"]), platforms=", ".join(r["platforms"]))
+games = [game(i, cell) for i, cell in enumerate(rows_csv)]
 gl = json.loads((root / "data/glossary.json").read_text(encoding="utf-8"))
-data = json.dumps({"rows": rows, "cols": cols, "games": games}, ensure_ascii=False, separators=(",", ":"))
+data = json.dumps({"rows": rows, "cols": cols, "games": games, "chart": chart}, ensure_ascii=False, separators=(",", ":"))
 html = (root / "src/template.html").read_text(encoding="utf-8")
 assert html.count("/*DATA*/null") == 1 and html.count("/*GLOSS*/null") == 1
 # Inline the Latin subset of Roboto (Apache 2.0) for offline use.

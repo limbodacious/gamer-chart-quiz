@@ -12,13 +12,14 @@
   @font-face { font-family: "Roboto"; font-weight: 900; font-display: swap; src: url(data:font/woff2;base64,/*FONT900*/) format("woff2"); }
   :root {
     color-scheme: dark;
-    --bg: #16181c; --surface: #242832; --hover: #30394c; --line: #3b414e; --track: #30394c;
-    --ink: #cbd4dc; --white: #ffffff; --muted: #9eaab5; --accent: #d42a6b; --accent-ink: #ffffff; --on-meta: #ffffff;
-    --tint: #f0568e; --focus: #ffffff;
+    --bg: #151815; --surface: #232921; --hover: #303a2c; --line: #424c3f; --track: #303a2c;
+    --ink: #cbd4dc; --white: #ffffff; --muted: #9eaab5; --accent: #789922; --accent-ink: #080e02; --on-meta: #080e02;
+    --tint: #b1d461; --focus: #ffffff;
     --lg: clamp(30px, 7vw, 46px); --md: 16px; --sm: 14px;
     --head: Roboto, "Noto Sans", system-ui, sans-serif;
   }
   * { box-sizing: border-box; }
+  html { scroll-padding-bottom: calc(120px + env(safe-area-inset-bottom)); }
   [hidden] { display: none !important; }
   body { margin: 0; background: var(--bg); color: var(--ink); font: 500 var(--md)/1.45 var(--head); }
   main { max-width: 1000px; margin: 0 auto; padding: 0 16px; }
@@ -41,23 +42,58 @@
 
 
   /* Start screen */
-  #start { padding: 56px 0 24px; max-width: 640px; }
-  #start .intro { font-size: var(--md); color: var(--muted); max-width: 34em; margin-bottom: 28px; }
-  #go-start { min-height: 56px; padding: 12px 40px; }
+  #start { padding: clamp(44px, 12vh, 140px) 0 24px; display: grid; grid-template-columns: 1fr 39%; gap: 32px; align-items: center; }
+  #start h1 { margin-bottom: 24px; }
+  #start .intro { font-size: 19px; color: var(--white); margin-bottom: 4px; }
+  #start .muted { margin-bottom: 24px; text-wrap: balance; }
+  #go-start { min-height: 54px; padding: 12px 28px; font-weight: 900; }
+  #go-start::after, #next:not(.last)::after { content: ""; display: inline-block; width: 7px; height: 7px; border: solid currentColor; border-width: 2px 2px 0 0; transform: rotate(45deg); margin: 0 2px 1px 12px; }
+  .modes { display: flex; gap: 8px; margin: 0 0 14px; }
+  .modes button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 10px 18px; }
+  .modes button[aria-pressed="true"] { border-color: var(--tint); color: var(--tint); background: #28331e; }
+  .modes button::before { content: ""; width: 18px; height: 3px; padding: 3px 0; border-block: 3px solid; background: currentColor; background-clip: content-box; }
+  #columns::before { transform: rotate(90deg); }
+  /* Use the original 179 × 119 corner, including its caption. */
+  .mascot { width: 100%; aspect-ratio: 179 / 119; background: url("assets/chart.jpg") 0 0 / 1199.44% auto no-repeat; }
+  #start .credit { margin-top: 16px; }
+  dialog { width: min(96vw, 2180px); max-width: none; max-height: 96dvh; padding: 0; color: var(--white); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; }
+  dialog::backdrop { background: rgb(0 0 0 / 84%); }
+  body:has(dialog[open]) { overflow: hidden; }
+  .tools { display: flex; align-items: center; padding: 4px 8px 4px 14px; gap: 8px; }
+  .tools strong { margin-right: auto; }
+  .tools button { min-height: 44px; min-width: 44px; padding: 4px 8px; }
+  #close { font-size: 25px; line-height: 1; }
+  #sheet { overflow: auto; max-height: calc(96dvh - 56px); overscroll-behavior: contain; }
+  #sheet img { display: block; margin: auto; max-width: 100%; max-height: calc(96dvh - 56px); width: auto; height: auto; }
+  #sheet.full img { max-width: none; max-height: none; }
+  .tap { display: none; }
+  @media (pointer: coarse) {
+    .click { display: none; }
+    .tap { display: inline; }
+  }
 
   /* Quiz screen */
-  #quiz { padding-top: 20px; padding-bottom: 96px; }
-  .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: var(--sm); color: var(--muted); }
-  .top .head { color: var(--ink); }
-  .bar { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 8px; border: 0; background: var(--track); border-radius: 2px; margin: 8px 0 24px; overflow: hidden; color: var(--accent); }
+  #quiz { padding: 4px 0 calc(78px + env(safe-area-inset-bottom)); }
+  .top { display: flex; align-items: center; gap: 16px; font-size: var(--sm); }
+  .jump { position: relative; min-height: 44px; display: inline-flex; flex: none; align-items: center; gap: 8px; color: var(--white); }
+  .jump::after { content: ""; width: 6px; height: 6px; transform: rotate(45deg); border: solid var(--tint); border-width: 0 2px 2px 0; margin: 0 4px 4px 0; }
+  .jump select { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; font: inherit; font-size: 16px; }
+  .jump:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
+  #about { color: var(--muted); margin: 0; font-size: var(--sm); line-height: 1.3; }
+  #rowname { color: var(--tint); margin-right: 6px; font-weight: 900; }
+  .bar { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 4px; border: 0; background: var(--track); border-radius: 2px; margin: 0 0 10px; overflow: hidden; color: var(--accent); }
   .bar::-webkit-progress-bar { background: var(--track); }
   .bar::-webkit-progress-value { background: var(--accent); border-radius: 2px; }
   .bar::-moz-progress-bar { background: var(--accent); border-radius: 2px; }
-  #rowmean { color: var(--muted); max-width: 40em; }
-  .find { position: relative; margin: 16px 0; }
-  .find input { font: inherit; font-size: var(--md); width: 100%; max-width: 360px; min-height: 48px; padding: 10px 16px; border-radius: 4px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+  .instructions { display: flex; justify-content: space-between; gap: 14px; align-items: center; margin-bottom: 10px; }
+  #task { font-size: clamp(20px, 3vw, 26px); margin: 0 0 2px; }
+  #hint { color: var(--muted); margin: 0; font-size: var(--sm); }
+  .find { position: relative; width: 280px; }
+  .find svg { position: absolute; top: 12px; left: 12px; pointer-events: none; color: var(--muted); }
+  .find input { font: inherit; font-size: var(--md); width: 100%; min-height: 44px; padding: 8px 12px 8px 40px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
   .find input::placeholder { color: var(--muted); }
-  #hits { list-style: none; margin: 8px 0 0; padding: 0; max-width: 360px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); }
+  #hits { position: absolute; right: 0; width: min(400px, 100vw - 32px); z-index: 3; max-height: 45vh; overflow-y: auto; list-style: none; margin: 6px 0 0; padding: 0; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+  #hits button:focus-visible { outline-offset: -3px; }
   #hits li + li { border-top: 1px solid var(--line); }
   #hits button { width: 100%; text-align: left; border: 0; border-radius: 0; background: none; font-family: inherit; font-weight: 400; display: flex; justify-content: space-between; gap: 12px; }
   #hits li:first-child button { border-radius: 4px 4px 0 0; }
@@ -66,33 +102,77 @@
   #hits .where { color: var(--muted); font-size: var(--sm); align-self: center; }
   #hits .more { padding: 8px 16px; }
 
-  #tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
-  .cell { position: relative; min-height: 104px; padding: 14px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; display: flex; flex-direction: column; gap: 4px; cursor: pointer; user-select: none; overflow-wrap: anywhere; min-width: 0; }
-  .cell .cv { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 4px; background: var(--hover); margin-bottom: 6px; }
-  .cell .ph { display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: var(--lg); color: var(--muted); }
+  #tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+  .cell { position: relative; min-width: 0; padding: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; display: flex; flex-direction: column; gap: 2px; align-items: center; text-align: center; cursor: pointer; user-select: none; overflow-wrap: anywhere; }
+  .cell .cv { width: min(100%, clamp(72px, (100svh - 440px) / 4, 160px)); margin-bottom: 2px; }
+  .cv { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 4px; background: var(--hover); margin-bottom: 6px; }
+  .frame { display: grid; grid-template: 100% / 100%; place-items: center; overflow: hidden; }
+  .frame > * { grid-area: 1 / 1; }
+  .frame > img { width: 100%; height: 100%; object-fit: cover; }
+  .frame.loading { background: var(--track); }
+  .frame.loading > img { opacity: 0; }
+  .frame > .inset { object-fit: contain; }
+  .frame > .crop { display: block; width: 100%; background: url("assets/chart.jpg") no-repeat; }
+  .frame.logo { background: white; }
+  .original-cell .t { color: var(--tint); }
+  .original-cell.required { border-color: var(--tint); box-shadow: 0 0 12px 2px var(--tint); z-index: 1; }
+  .original-cell.required .m { color: var(--white); }
   .cell.on .cv { outline: 3px solid var(--white); outline-offset: -3px; }
   .credit { font-size: var(--sm); color: var(--muted); margin-top: 32px; }
   .credit a { color: var(--ink); }
-  .cell .t { font-weight: 500; color: var(--white); line-height: 1.25; }
-  .cell .m { font-size: var(--sm); color: var(--muted); }
-  @media (hover: hover) { .cell:hover { background: var(--hover); } }
+  .cell .t { font-size: 15px; color: var(--white); line-height: 1.15; max-width: 100%; }
+  .cell .m { font-size: 13px; color: var(--muted); line-height: 1.15; }
+  @media (hover: hover) {
+    .cell:hover, button:not(:disabled, .primary, .link):hover { background: var(--hover); border-color: var(--muted); }
+    .cell:not(.on):hover::before { border-color: var(--tint); }
+    .primary:enabled:hover { background: #9bbd43; }
+    .jump:hover { color: var(--tint); }
+  }
   .cell.on, .cell.on:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
   .cell.on .t { color: var(--accent-ink); }
   .cell.on .m { color: var(--on-meta); }
-  .cell.on .t { padding-right: 20px; }
-  .cell.on::before { content: ""; position: absolute; top: 18px; right: 18px; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); border: 2px solid var(--white); z-index: 1; }
-  .cell.on::after { content: ""; position: absolute; z-index: 2; top: 24px; right: 29px; width: 6px; height: 12px; border: solid var(--accent-ink); border-width: 0 3px 3px 0; transform: rotate(45deg); }
+  .cell::before { content: ""; position: absolute; z-index: 1; top: 7px; right: 7px; width: 18px; height: 18px; border-radius: 4px; background: rgb(22 24 28 / 85%); border: 2px solid var(--white); outline: 1px solid rgb(22 24 28 / 65%); }
+  .cell.on::before { background: var(--accent); }
+  .cell.on::after { content: ""; position: absolute; z-index: 1; top: 10px; right: 14px; width: 5px; height: 10px; border: solid var(--accent-ink); border-width: 0 3px 3px 0; transform: rotate(45deg); }
+  .cell:focus-visible, .cell.found { outline: 3px solid var(--focus); outline-offset: 2px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .cell.on::before { animation: check 160ms ease-out; }
+    @keyframes check { 50% { transform: scale(1.15); } }
+  }
 
-  .nav { position: fixed; left: 0; right: 0; bottom: 0; background: var(--bg); border-top: 1px solid var(--line); padding: 12px 16px; display: flex; gap: 12px; justify-content: center; z-index: 2; }
+  .nav { position: fixed; left: 0; right: 0; bottom: 0; background: var(--bg); border-top: 1px solid var(--line); padding: 8px max(16px, (100% - 968px) / 2) calc(8px + env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 8px; z-index: 4; }
+  .status { margin-right: auto; font-variant-numeric: tabular-nums; }
+  #count { display: block; color: var(--white); font-weight: 900; }
+  #goal { color: var(--muted); font-size: var(--sm); }
   .nav button { min-width: 120px; }
   .nav .primary { min-width: 180px; }
 
   /* Results screen */
+  main:has(#results:not([hidden])) { max-width: 1800px; }
   #results { padding: 32px 0 40px; }
+  .recap, .breakdown { max-width: 968px; margin-inline: auto; }
+  .recap { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 32px; }
+  .recap > * { grid-column: 1; }
+  #copyrow, #edit-mode { grid-column: 1 / -1; }
+  #mini { grid-column: 2; grid-row: 1 / 5; align-self: center; display: grid; grid-template-columns: repeat(15, 1fr); width: 193px; aspect-ratio: 1; gap: 2px; }
+  #mini span { background: var(--track); border-radius: 1px; }
+  #mini .on { background: var(--tint); }
+  #mini .original-square { background: transparent; border: 1px solid var(--muted); }
+  #edit-mode { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 10px 0 0; }
+  #edit-mode button { flex: none; }
+  #edit-columns::before { transform: rotate(90deg); }
+  @media (max-width: 760px) {
+    .recap { column-gap: 12px; }
+    .recap > :is(#rtitle, #verdict, #blurb) { grid-column: 1 / -1; }
+    #mini { grid-row: 4; width: min(29vw, 148px); gap: 1px; }
+    #results .stats { gap: 6px; margin: 0; align-content: center; }
+    #edit-mode > span { width: 100%; }
+  }
   .verdict { font-size: var(--lg); line-height: 1.1; margin: 4px 0 12px; }
+  #blurb span { display: block; margin-top: 4px; }
   .stats { display: flex; flex-wrap: wrap; gap: 28px; margin: 16px 0 4px; }
   .stat .n { font-size: var(--md); }
-  #sharedbar { border: 1px solid var(--line); border-radius: 4px; background: var(--hover); padding: 12px 16px; margin: 0 0 24px; }
+  #sharedbar { max-width: 968px; border: 1px solid var(--line); border-radius: 4px; background: var(--hover); padding: 12px 16px; margin: 0 auto 24px; }
   #sharedbar p { margin: 0; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
   .cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
   table.bars { width: 100%; border-collapse: collapse; }
@@ -101,150 +181,387 @@
   table.bars td.val { width: 64px; text-align: right; font-variant-numeric: tabular-nums; }
   .track { height: 12px; background: var(--track); border-radius: 2px; margin: 0 8px; overflow: hidden; }
   .fill { height: 12px; background: var(--accent); border-radius: 2px; }
-  .mini { display: grid; grid-template-columns: repeat(15, 14px); gap: 3px; margin-top: 8px; }
-  .mini span { width: 14px; height: 14px; background: var(--track); border-radius: 4px; }
-  .mini span.on { background: var(--accent); }
-  .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 24px; }
+  #ctitle { color: var(--white); margin: 0; font-weight: 900; font-size: 23px; }
+  .sectionhead { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 30px; }
+  #explorer { --details-height: 120px; --row-label: 112px; --col-label: 40px; scroll-margin-top: 8px; }
+  #details { height: var(--details-height); position: sticky; top: 0; z-index: 3; display: flex; align-items: center; gap: 16px; padding: 8px; background: var(--surface); border-radius: 6px 6px 0 0; }
+  #preview { flex: none; width: 78px; }
+  #preview .cv, #name { margin: 0; }
+  #name { color: var(--white); font-size: 21px; line-height: 1.15; font-weight: 900; }
+  #info { overflow-wrap: anywhere; max-height: 100%; overflow: auto; line-height: 1.25; }
+  #fit { margin-left: auto; flex-shrink: 0; font-size: var(--sm); }
+  @media (max-width: 899px), (max-height: 710px) { #fit { display: none; } }
+  #info p { margin: 3px 0; }
+  #igdb { color: var(--ink); text-underline-offset: 3px; }
+  #board { overflow: auto; max-height: max(245px, 100dvh - var(--details-height) - 24px); scroll-padding: var(--col-label) 0 0 var(--row-label); scroll-margin-top: var(--details-height); border: 1px solid var(--line); }
+  #matrix { width: 100%; table-layout: fixed; border-spacing: 0; min-width: 1210px; }
+  #matrix td, #matrix th { padding: 2px; }
+  #matrix th, #matrix tr:first-child td { position: sticky; z-index: 1; background: var(--surface); font-size: clamp(12px, 1.15vw, 15px); }
+  #matrix tr:first-child > * { top: 0; height: var(--col-label); }
+  #matrix tr:first-child td { z-index: 2; width: var(--row-label); }
+  #matrix th[scope=col] { text-align: center; padding-inline: 0; font-size: clamp(12px, 1vw, 15px); }
+  #matrix tr > :first-child { left: 0; text-align: right; padding-right: 8px; }
+  #matrix th.active { color: var(--tint); background: var(--hover); }
+  #matrix button { width: 100%; display: block; position: relative; padding: 0; border: 0; min-height: 44px; }
+  #matrix .cv { margin: 0; }
+  #matrix button.on { outline: 2px solid var(--tint); outline-offset: -2px; }
+  #matrix button.on::after { content: "✓"; position: absolute; right: 0; top: 0; width: 19px; color: var(--accent-ink); background: var(--tint); border-radius: 0 2px 0 4px; font-size: 14px; font-weight: 900; }
+  #matrix button[tabindex="0"], #matrix button:focus-visible { outline: 3px solid white; outline-offset: -3px; }
+  #matrix button:focus-visible { outline-style: double; outline-width: 5px; }
+  @media (min-width: 900px) and (min-height: 711px) {
+    #board.fit { max-height: none; }
+    #board.fit #matrix { min-width: 0; }
+    #board.fit th[scope=col] { font-size: clamp(10px, .98vw, 15px); }
+    #board.fit #matrix button { min-height: 0; }
+    #board.fit .cv { height: calc((100dvh - var(--details-height) - var(--col-label) - 26px) / 15 - 4px); aspect-ratio: auto; }
+    #board.fit .crop { max-height: 100%; }
+  }
+  @media (max-width: 600px) {
+    #explorer { margin-inline: -12px; --row-label: 84px; --details-height: 144px; }
+    #details { gap: 10px; }
+    #preview { width: 68px; }
+    #name { font-size: 17px; }
+    #ctitle { font-size: 18px; }
+  }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 24px; overflow-wrap: anywhere; }
   dl.gloss dt { font-weight: 600; margin-top: 10px; }
   dl.gloss dd { margin: 2px 0 0 0; color: var(--muted); }
 
   @media (max-width: 900px) {
     #tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-    .cell { padding: 12px 10px; min-height: 96px; }
+    .cell { padding: 6px; min-height: 96px; }
+    .top { gap: 10px; padding-block: 6px; }
     .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     .cols2 { grid-template-columns: 1fr; gap: 0; }
-    #start { padding-top: 40px; }
-    .nav button { min-width: 0; flex: 1; padding-left: 12px; padding-right: 12px; }
-    .nav .primary { flex: 2; }
+    #start { display: flex; flex-direction: column-reverse; align-items: center; padding-top: 18px; gap: 12px; }
+    #start h1 { margin-bottom: 16px; }
+    .mascot { width: min(56vw, 220px); }
+    .modes button { flex: 1; }
+    #start .credit { margin-top: 6px; }
+    #go-start { width: 100%; }
+    .instructions { display: block; margin-bottom: 12px; }
+    #hint { font-size: var(--sm); }
+    .find { width: 100%; margin-top: 12px; }
+    #hits { width: 100%; max-height: clamp(110px, 100dvh - 318px, 45vh); }
+    .bar { margin-bottom: 8px; }
+    #quiz { padding-bottom: calc(108px + env(safe-area-inset-bottom)); }
+    .nav { flex-wrap: wrap; gap: 8px; padding-top: 8px; }
+    .status { flex-basis: 100%; display: flex; justify-content: space-between; font-size: var(--sm); gap: 4px; }
+    .nav button { min-width: 0; flex: 1; padding-left: 4px; padding-right: 4px; }
+    .nav .primary { flex: 1.6; }
+  }
+  @media (max-width: 359px) {
+    #tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #goal, #count { font-size: 13px; }
   }
 </style>
 </head>
 <body>
 <main>
   <section id="start" aria-labelledby="start-h">
-    <h1 id="start-h">What would 4chan think<br><span class="tint">of your gaming habits?</span></h1>
-    <p class="intro">Someone on 4chan's /v/ board came up with 15 kinds of gamer. Tap the games you've played and find out which kind you are.</p>
-    <button type="button" class="primary" id="go-start">Start</button>
-    <p class="credit">Game info and cover art from <a href="https://www.igdb.com/">IGDB.com</a>.</p>
+    <div>
+      <h1 id="start-h">What would 4chan think<br><span class="tint">of your gaming habits?</span></h1>
+      <p class="intro"><span class="click">Click</span><span class="tap">Tap</span> every game you've played.</p>
+      <p class="muted">Pick at least 5 to find your gamer type. Go one row or column at a time.</p>
+      <div class="modes" role="group" aria-label="Show games by">
+        <button type="button" id="rows" aria-pressed="true">Rows</button>
+        <button type="button" id="columns" aria-pressed="false">Columns</button>
+      </div>
+      <button type="button" class="primary" id="go-start">Start picking</button>
+      <p class="credit">Most game details and covers from <a href="https://www.igdb.com/">IGDB.com</a>.</p>
+    </div>
+    <div class="mascot" role="img" aria-label="Chimata Tenkyuu asking “Charts?”"></div>
   </section>
 
   <section id="quiz" hidden aria-label="Quiz">
-    <div class="top"><span class="head" id="prog"></span><span id="count"></span></div>
-    <progress class="bar" id="bar" aria-label="Quiz progress" max="15" value="1">Row 1 of 15</progress>
-    <h1 id="rowname" tabindex="-1">Row</h1>
-    <p id="rowmean"></p>
-    <div class="find">
-      <input type="search" id="q" placeholder="Find a game in any row" aria-label="Find a game in any row" autocomplete="off">
-      <ul id="hits" hidden></ul>
+    <div class="top">
+      <div class="jump">
+        <span id="prog"></span>
+        <select id="jump" aria-label="Jump to a row"></select>
+      </div>
+      <p id="about"><span id="rowname"></span> <span id="rowmean"></span></p>
     </div>
-    <div id="tiles" role="group"></div>
+    <progress class="bar" id="bar" aria-label="Quiz progress" max="15" value="1">Row 1 of 15</progress>
+    <div class="instructions">
+      <div>
+        <h1 id="task" tabindex="-1" aria-describedby="prog rowname hint"><span class="click">Click</span><span class="tap">Tap</span> the games you've played</h1>
+        <p id="hint"><span class="click">Click</span><span class="tap">Tap</span> again to undo. <span id="skip">You can skip rows.</span></p>
+      </div>
+      <div class="find">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m12.5 12.5 5 5"/></svg>
+        <input type="search" id="q" placeholder="Find a game in any row" aria-label="Find a game in any row" autocomplete="off" aria-controls="hits">
+        <ul id="hits" hidden></ul>
+      </div>
+    </div>
+    <div id="tiles" role="group" aria-describedby="task hint"></div>
     <div class="nav" role="group" aria-label="Quiz controls">
+      <div class="status" role="status" aria-atomic="true"><span id="count"></span> <span id="goal"></span></div>
+      <button type="button" id="finish" hidden>Results</button>
       <button type="button" id="back">Back</button>
-      <button type="button" id="finish" class="link" hidden>Results</button>
-      <button type="button" class="primary" id="next">Next</button>
+      <button type="button" class="primary" id="next">Next row</button>
     </div>
   </section>
 
-  <section id="results" hidden aria-live="polite" aria-labelledby="rtitle">
+  <section id="results" hidden aria-labelledby="rtitle">
     <div id="sharedbar" hidden><p><b>This is someone's result.</b> <button type="button" id="mine">Take the quiz yourself</button></p></div>
+    <div class="recap">
     <h1 id="rtitle" tabindex="-1">Your results</h1>
     <div class="verdict head tint" id="verdict"></div>
     <p id="blurb"></p>
     <div class="stats" id="stats"></div>
+    <div id="mini" aria-hidden="true"></div>
+    <div class="actions" id="copyrow">
+      <button type="button" class="primary" id="copy">Copy link to my results</button>
+      <button type="button" id="edit" aria-controls="edit-mode" aria-expanded="false">Change my picks</button>
+      <button type="button" class="link" id="clear">Start over</button>
+      <span id="copied" class="note" role="status"></span>
+    </div>
+    <div id="edit-mode" class="modes" role="group" aria-label="Change my picks" hidden>
+      <span>Review by</span>
+      <button type="button" id="edit-rows">Rows</button>
+      <button type="button" id="edit-columns">Columns</button>
+    </div>
+    </div>
+    <div class="sectionhead">
+      <h2 id="ctitle">Your chart</h2>
+      <button type="button" class="link" data-chart>View original chart</button>
+    </div>
+    <p class="note" id="minnote"></p>
+    <div id="explorer">
+      <div id="details">
+        <div id="preview"></div>
+        <div id="info" class="sm">
+          <p class="tint" id="position"></p>
+          <h3 id="name">Game details</h3>
+          <p id="metadata"></p>
+          <a id="igdb" href="https://www.igdb.com/" target="_blank" rel="noopener noreferrer" hidden></a>
+        </div>
+        <button type="button" id="fit" aria-controls="board">Fit chart</button>
+      </div>
+      <section id="board" tabindex="0" aria-labelledby="ctitle" aria-describedby="minnote">
+        <table id="matrix" aria-label="All chart entries"></table>
+      </section>
+    </div>
+    <div class="breakdown">
     <div class="cols2">
       <div><h2>By row</h2><p class="note" id="rownote">Share of each row you've played.</p><table class="bars" id="rowbars"></table></div>
       <div><h2>By column</h2><p class="note" id="colnote">Share of each column you've played.</p><table class="bars" id="colbars"></table></div>
     </div>
-    <h2 id="ctitle">Your chart</h2>
-    <p class="note" id="minnote">Each square is one game, laid out like the chart. Filled squares are the ones you played.</p>
-    <div class="mini" id="mini" aria-hidden="true"></div>
-    <div class="actions" id="copyrow">
-      <button type="button" class="primary" id="copy">Copy link to my results</button>
-      <button type="button" id="edit">Change my picks</button>
-      <button type="button" id="clear">Start over</button>
-      <span id="copied" class="note"></span>
-    </div>
     <h2>What the labels mean</h2>
     <p>Each game sits in a row (what kind of game it is) and a column (why people play it), the way an old 4chan gaming chart sorted them.</p>
     <div id="gloss"></div>
-    <p class="credit">Game info and cover art from <a href="https://www.igdb.com/">IGDB.com</a>.</p>
+    <p class="credit">Most game details and covers from <a href="https://www.igdb.com/">IGDB.com</a>.</p>
+    </div>
   </section>
 </main>
+<dialog id="original" aria-labelledby="original-title">
+  <div class="tools">
+    <strong id="original-title">Original /v/ chart</strong>
+    <button type="button" id="zoom">Actual size</button>
+    <button type="button" id="close" aria-label="Close chart" autofocus>×</button>
+  </div>
+  <section id="sheet" tabindex="0" aria-label="Chart image">
+    <img src="assets/chart.jpg" alt="Original 15 by 15 chart with its unedited labels" width="2147" height="1682" loading="lazy">
+  </section>
+</dialog>
 
 <script>
 const DATA = /*DATA*/null;
 const GLOSS = /*GLOSS*/null;
-const ROWS = DATA.rows, COLS = DATA.cols, GAMES = DATA.games; // games[r*15+c] = [title, confidence, year, genre]
-const NC = COLS.length, N = ROWS.length * NC;
+const ROWS = DATA.rows, COLS = DATA.cols, GAMES = DATA.games, CHART = DATA.chart;
+const NC = COLS.length, N = GAMES.length, PLAYABLE = N - 1;
 const picked = new Uint8Array(N);
 const $ = id => document.getElementById(id);
-let row = 0, shared = false;
+let page = 0, byColumn = false, shared = false;
+let chartOpened = false;
+const axis = () => byColumn ? "Column" : "Row";
+const labels = () => byColumn ? COLS : ROWS;
+const rowOf = i => Math.floor(i / NC);
+const colOf = i => i % NC;
+const pageOf = i => byColumn ? colOf(i) : rowOf(i);
+const indexAt = j => byColumn ? j * NC + page : page * NC + j;
+const total = () => picked.reduce((a, b) => a + b, 0);
+
+function zoomChart(full) {
+  $("sheet").classList.toggle("full", full);
+  $("zoom").textContent = full ? "Fit to screen" : "Actual size";
+  $("sheet").scrollTo(0, 0);
+}
+function openChart() {
+  $("original").showModal();
+  zoomChart(false);
+}
+document.querySelectorAll("[data-chart]").forEach(b => b.addEventListener("click", openChart));
+$("zoom").addEventListener("click", () => zoomChart(!$("sheet").classList.contains("full")));
+$("close").addEventListener("click", () => $("original").close());
+$("original").addEventListener("click", e => {
+  if (e.target === $("original")) $("original").close();
+});
+
+// Keep the artwork inside its original cell. The source rows and columns vary in size.
+const edgesX = [181,305,426,552,669,802,915,1050,1191,1311,1482,1609,1758,1879,2002,2147];
+const edgesY = [119,214,322,420,528,628,729,840,932,1038,1150,1263,1369,1474,1579,1682];
+function chartArt(i) {
+  const r = rowOf(i), c = colOf(i);
+  const x = edgesX[c] + 4, y = edgesY[r] + 4;
+  const w = edgesX[c + 1] - x - 4, h = edgesY[r + 1] - y - (i === 130 ? 10 : 5);
+  const crop = document.createElement("span");
+  crop.className = "crop";
+  crop.style.aspectRatio = w + " / " + h;
+  crop.style.backgroundSize = (2147 / w * 100) + "% auto";
+  crop.style.backgroundPosition = (x / (2147 - w) * 100) + "% " + (y / (1682 - h) * 100) + "%";
+  return crop;
+}
+function artwork(i, small = false, priority = false) {
+  const frame = document.createElement("span");
+  frame.className = "cv frame" + (i === 130 ? " logo" : "");
+  frame.setAttribute("aria-hidden", "true");
+  const cover = GAMES[i].cover;
+  if (!cover && i !== CHART && i !== 103) {
+    frame.append(chartArt(i));
+    return frame;
+  }
+  const img = document.createElement("img");
+  img.alt = "";
+  img.loading = priority ? "eager" : "lazy";
+  if (priority) img.fetchPriority = "high";
+  img.decoding = "async";
+  if (cover) {
+    frame.classList.add("loading");
+    img.addEventListener("load", () => frame.classList.remove("loading"), { once: true });
+    img.addEventListener("error", () => {
+      img.replaceWith(chartArt(i));
+      frame.classList.remove("loading");
+    }, { once: true });
+  } else img.className = "inset";
+  const size = small ? "t_cover_small" : "t_cover_big";
+  img.src = cover ? `https://images.igdb.com/igdb/image/upload/${size}/${cover}.jpg`
+    : i === CHART ? "assets/chart.jpg" : "assets/youmaen.jpg";
+  frame.append(img);
+  return frame;
+}
+
+function setMode(columns) {
+  byColumn = columns;
+  $("columns").setAttribute("aria-pressed", byColumn);
+  $("rows").setAttribute("aria-pressed", !byColumn);
+  const noun = axis().toLowerCase();
+  $("jump").replaceChildren();
+  labels().forEach((name, i) => $("jump").add(new Option(`${i + 1}. ${name}`, i)));
+  $("jump").setAttribute("aria-label", "Jump to a " + noun);
+  $("q").placeholder = "Find a game in any " + noun;
+  $("q").setAttribute("aria-label", $("q").placeholder);
+  $("go-start").textContent = total() ? `Continue · ${axis()} ${page + 1}` : "Start picking";
+}
+function chooseMode(columns) {
+  if (byColumn === columns) return;
+  page = 0;
+  setMode(columns);
+  save();
+}
+$("rows").addEventListener("click", () => chooseMode(false));
+$("columns").addEventListener("click", () => chooseMode(true));
+$("jump").addEventListener("change", () => goPage(+$("jump").value, false));
 
 function show(name) {
   ["start", "quiz", "results"].forEach(s => { $(s).hidden = s !== name; });
   window.scrollTo(0, 0);
 }
-const total = () => picked.reduce((a, b) => a + b, 0);
-const firstSentence = m => m.replace(/^Guess: /, "").replace(/^[\w -]+: /, "").split(/(?<=\.)\s/)[0];
-
-// ---- Quiz: one row per screen ----
-function renderRow(focusHead) {
-  const t = $("tiles"); t.innerHTML = "";
-  const g = GLOSS.rows[ROWS[row]];
-  $("rowname").textContent = ROWS[row];
-  $("rowmean").textContent = g ? firstSentence(g.meaning) : "";
-  t.setAttribute("aria-label", `${ROWS[row]} games`);
-  $("prog").textContent = `Row ${row + 1} / ${ROWS.length}`;
-  $("bar").max = ROWS.length; $("bar").value = row + 1;
-  for (let c = 0; c < NC; c++) {
-    const i = row * NC + c, [title, conf, year, genre, cover] = GAMES[i];
-    const d = document.createElement("div");
-    d.className = "cell"; d.tabIndex = c === 0 ? 0 : -1; d.dataset.i = i; d.setAttribute("role", "checkbox");
-    const placeholder = document.createElement("span");
-    placeholder.className = "cv ph";
-    placeholder.setAttribute("aria-hidden", "true");
-    placeholder.textContent = title.charAt(0);
-    if (cover) {
-      const image = document.createElement("img");
-      image.className = "cv";
-      image.alt = "";
-      image.loading = "lazy";
-      image.decoding = "async";
-      image.width = 264;
-      image.height = 352;
-      image.addEventListener("error", () => image.replaceWith(placeholder), { once: true });
-      image.src = `https://images.igdb.com/igdb/image/upload/t_cover_big/${cover}.jpg`;
-      d.appendChild(image);
-    } else {
-      d.appendChild(placeholder);
-    }
-    const a = document.createElement("span"); a.className = "t"; a.textContent = title + (conf === "low" ? " (?)" : "");
-    d.appendChild(a);
-    const meta = [year, genre].filter(Boolean).join(" · ");
+function renderPage(focusHead) {
+  const t = $("tiles"); t.replaceChildren();
+  const name = labels()[page], g = (byColumn ? GLOSS.columns : GLOSS.rows)[name];
+  $("rowname").textContent = name;
+  $("jump").value = page;
+  $("rowmean").textContent = g ? g.meaning : "";
+  t.setAttribute("aria-label", `${name} games`);
+  $("prog").textContent = `${axis()} ${page + 1} / ${labels().length}`;
+  $("bar").max = labels().length; $("bar").value = page + 1;
+  $("bar").textContent = $("prog").textContent;
+  for (let j = 0; j < (byColumn ? ROWS : COLS).length; j++) {
+    const i = indexAt(j), {title, year, genre} = GAMES[i];
+    const d = document.createElement(i === CHART ? "button" : "div");
+    d.className = "cell"; d.tabIndex = j === 0 ? 0 : -1; d.dataset.i = i;
+    if (i === CHART) {
+      d.type = "button";
+      d.classList.add("original-cell");
+      d.setAttribute("aria-haspopup", "dialog");
+    } else d.setAttribute("role", "checkbox");
+    const a = document.createElement("span"); a.className = "t"; a.textContent = title;
+    d.append(artwork(i), a);
+    const meta = i === CHART ? "Open image ↗" : [year, genre].filter(Boolean).join(" · ");
     if (meta) { const b = document.createElement("span"); b.className = "m"; b.textContent = meta; d.appendChild(b); }
     t.appendChild(d);
   }
   paint();
-  if (focusHead) $("rowname").focus({ preventScroll: true });
+  if (focusHead) $("task").focus({ preventScroll: true });
 }
 const CELLS = () => [...document.querySelectorAll(".cell")];
 function paint() {
-  CELLS().forEach(e => { const on = !!picked[e.dataset.i]; e.classList.toggle("on", on); e.setAttribute("aria-checked", on); });
-  const n = total(), last = row === ROWS.length - 1;
-  $("count").textContent = `${n} of ${N} played`;
-  $("back").textContent = "Back";
-  $("next").textContent = last ? (n >= 5 ? "Results" : `Pick ${5 - n} more`) : "Next";
-  $("next").disabled = last && n < 5;
+  let here = 0;
+  CELLS().forEach(e => {
+    if (+e.dataset.i === CHART) {
+      e.classList.toggle("on", chartOpened);
+      e.classList.toggle("required", !chartOpened);
+      e.querySelector(".m").textContent = chartOpened ? "Viewed · Open again" : "Open to continue";
+      return;
+    }
+    const on = !!picked[e.dataset.i];
+    if (on) here++;
+    e.classList.toggle("on", on);
+    e.setAttribute("aria-checked", on);
+  });
+  const n = total(), last = page === labels().length - 1, noun = axis().toLowerCase();
+  const needsChart = page === pageOf(CHART) && !chartOpened;
+  $("skip").textContent = needsChart ? "Open the original chart to continue." : "You can skip " + noun + "s.";
+  $("count").textContent = `${n} of ${PLAYABLE} played`;
+  $("goal").textContent = needsChart ? "Open the chart first" :
+    n < 5 ? `Pick ${5 - n}${n ? " more" : ""} for results` : `${here} played in this ${noun}`;
+  $("go-start").textContent = n ? `Continue · ${axis()} ${page + 1}` : "Start picking";
+  const advance = (here ? "Next " : "Skip ") + noun;
+  $("next").textContent = needsChart ? "Find chart" : last ? (n >= 5 ? "Results" : `Pick ${5 - n} more`) : advance;
+  $("next").classList.toggle("last", last || needsChart);
+  $("next").disabled = !needsChart && last && n < 5;
   $("finish").hidden = last || n < 5;
 }
-function goRow(r, focusHead) { row = r; renderRow(focusHead); }
-$("go-start").addEventListener("click", () => { show("quiz"); goRow(0, true); });
-$("back").addEventListener("click", () => { if (row === 0) show("start"); else { goRow(row - 1, true); window.scrollTo(0, 0); } });
-$("next").addEventListener("click", () => { if (row < ROWS.length - 1) { goRow(row + 1, true); window.scrollTo(0, 0); } else if (total() >= 5) openResults(); });
-$("finish").addEventListener("click", () => { if (total() >= 5) openResults(); });
+function canLeavePage() {
+  if (chartOpened || page !== pageOf(CHART)) return true;
+  $("jump").value = page;
+  clearSearch();
+  const tile = $("tiles").querySelector(".original-cell");
+  tile.focus({ preventScroll: true });
+  tile.scrollIntoView({ block: "center" });
+  return false;
+}
+function goPage(r, focusHead) {
+  if (r !== page && !canLeavePage()) return false;
+  const scrollTop = window.scrollY;
+  clearSearch();
+  page = r; renderPage(focusHead);
+  window.scrollTo(0, scrollTop);
+  if (total()) save();
+  return true;
+}
+$("go-start").addEventListener("click", () => { show("quiz"); goPage(page, true); });
+$("back").addEventListener("click", () => {
+  if (page === 0) { show("start"); $("go-start").focus({ preventScroll: true }); }
+  else goPage(page - 1, true);
+});
+$("next").addEventListener("click", () => {
+  if (page < labels().length - 1) goPage(page + 1, true);
+  else openResults();
+});
+$("finish").addEventListener("click", openResults);
 
 function toggle(e) {
   const cell = e.target.closest(".cell"); if (!cell) return;
+  if (+cell.dataset.i === CHART) {
+    cell.focus({ preventScroll: true });
+    openChart();
+    chartOpened = true;
+    paint(); save();
+    return;
+  }
+  cell.classList.remove("found");
   picked[cell.dataset.i] ^= 1; paint(); save();
 }
 // Roving tabindex: one tile is in the tab order, arrow keys move between tiles
@@ -256,6 +573,7 @@ function move(cell, key) {
   const t = all[to]; if (t) { setRover(t); t.focus(); }
 }
 $("tiles").addEventListener("click", toggle);
+$("tiles").addEventListener("focusout", e => e.target.classList.remove("found"));
 $("tiles").addEventListener("focusin", e => { const c = e.target.closest(".cell"); if (c && c.tabIndex !== 0) setRover(c); });
 $("tiles").addEventListener("keydown", e => {
   const cell = e.target.closest(".cell"); if (!cell) return;
@@ -263,18 +581,40 @@ $("tiles").addEventListener("keydown", e => {
   else if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"].includes(e.key)) { e.preventDefault(); move(cell, e.key); }
 });
 
-// Search across all games; choosing a hit jumps to its row and focuses its tile
+// Search across all games; choosing a hit jumps to its page and focuses its tile
+function clearSearch() {
+  if ($("hits").hidden && !$("q").value) return;
+  $("q").value = ""; $("hits").hidden = true; $("hits").innerHTML = "";
+}
+const find = document.querySelector(".find");
+find.addEventListener("keydown", e => {
+  if (e.key === "Escape") { e.preventDefault(); clearSearch(); $("q").focus(); return; }
+  const hits = [...$("hits").querySelectorAll("button")];
+  if (!hits.length) return;
+  if (e.target === $("q") && e.key === "Enter") { e.preventDefault(); hits[0].click(); }
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+    e.preventDefault();
+    const options = [$("q"), ...hits];
+    options[(options.indexOf(e.target) + (e.key === "ArrowDown" ? 1 : -1) + options.length) % options.length].focus();
+  }
+});
+document.addEventListener("click", e => { if (!find.contains(e.target)) clearSearch(); });
+document.addEventListener("focusin", e => { if (!find.contains(e.target)) clearSearch(); });
+function searchKey(text) {
+  return text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[\s.:-]/g, "");
+}
 $("q").addEventListener("input", () => {
-  const q = $("q").value.trim().toLowerCase(), ul = $("hits");
+  const q = searchKey($("q").value), ul = $("hits");
   ul.innerHTML = "";
   if (!q) { ul.hidden = true; return; }
   const found = [];
-  GAMES.forEach((g, i) => { if (g[0].toLowerCase().includes(q)) found.push(i); });
+  GAMES.forEach((g, i) => { if (i !== CHART && [g.title, g.name].some(s => s && searchKey(s).includes(q))) found.push(i); });
   found.slice(0, 8).forEach(i => {
     const li = document.createElement("li"), b = document.createElement("button");
     b.type = "button"; b.dataset.i = i;
     const a = document.createElement("span"), w = document.createElement("span");
-    a.textContent = GAMES[i][0]; w.className = "where"; w.textContent = ROWS[Math.floor(i / NC)];
+    a.textContent = GAMES[i].title; w.className = "where"; w.textContent = labels()[pageOf(i)];
+    if (picked[i]) a.textContent += " (played)";
     b.append(a, w); li.appendChild(b); ul.appendChild(li);
   });
   if (found.length > 8) { const li = document.createElement("li"); li.className = "more note"; li.textContent = `${found.length - 8} more. Type more letters to narrow it down.`; ul.appendChild(li); }
@@ -284,15 +624,23 @@ $("q").addEventListener("input", () => {
 $("hits").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   const i = +b.dataset.i;
-  $("q").value = ""; $("hits").hidden = true; $("hits").innerHTML = "";
-  goRow(Math.floor(i / NC), false);
-  const t = CELLS()[i % NC]; setRover(t); t.focus();
+  if (!goPage(pageOf(i), false)) return;
+  const t = CELLS()[byColumn ? rowOf(i) : colOf(i)]; setRover(t); t.classList.add("found");
+  t.focus({ preventScroll: true }); t.scrollIntoView({ block: "center" });
 });
 
 // ---- Saved picks, shared view ----
 function loadSaved() {
-  picked.fill(0);
-  try { const s = localStorage.getItem("gcq-picks"); if (s) decode(s); } catch (e) {}
+  picked.fill(0); page = 0; chartOpened = false;
+  let columns = false;
+  try {
+    chartOpened = localStorage.getItem("gcq-chart") === "1";
+    columns = localStorage.getItem("gcq-mode") === "columns";
+    const s = localStorage.getItem("gcq-picks"); if (s) decode(s);
+    const r = Number(localStorage.getItem("gcq-row"));
+    if (total() && Number.isInteger(r) && r >= 0 && r < ROWS.length) page = r;
+  } catch (e) {}
+  setMode(columns);
 }
 function enterShared() {
   shared = true;
@@ -308,7 +656,8 @@ function exitShared() {
   loadSaved();
   $("sharedbar").hidden = true;
   $("copyrow").hidden = false;
-  show("start"); row = 0; renderRow(false);
+  show("start");
+  $("go-start").focus({ preventScroll: true });
 }
 $("mine").addEventListener("click", exitShared);
 
@@ -322,10 +671,108 @@ function decode(s) {
   try {
     const b = atob(s.replace(/-/g, "+").replace(/_/g, "/"));
     for (let i = 0; i < N; i++) picked[i] = (b.charCodeAt(i >> 3) >> (i & 7)) & 1;
+    picked[CHART] = 0; // Older links allowed marking the thumbnail as played.
     return true;
   } catch (e) { return false; }
 }
-function save() { if (shared) return; try { localStorage.setItem("gcq-picks", encode()); } catch (e) {} }
+function save() {
+  if (shared) return;
+  try {
+    localStorage.setItem("gcq-picks", encode());
+    localStorage.setItem("gcq-row", page);
+    localStorage.setItem("gcq-mode", byColumn ? "columns" : "rows");
+    localStorage.setItem("gcq-chart", chartOpened ? "1" : "0");
+  } catch (e) {}
+}
+
+// The explorer always uses the source coordinates, regardless of quiz direction.
+function inspect(i) {
+  const old = $("matrix").querySelector('[tabindex="0"]');
+  if (old) old.tabIndex = -1;
+  const tile = $("matrix").querySelector(`[data-i="${i}"]`);
+  tile.tabIndex = 0;
+  const r = rowOf(i), c = colOf(i), game = GAMES[i];
+  $("matrix").querySelectorAll("th").forEach(th => {
+    th.classList.toggle("active", th.dataset.row === String(r) || th.dataset.col === String(c));
+  });
+  $("preview").replaceChildren(artwork(i, false, true));
+  $("info").scrollTop = 0;
+  $("position").textContent = `${ROWS[r]} × ${COLS[c]}` + (i === CHART ? "" : picked[i] ? " · Played" : " · Unplayed");
+  $("name").textContent = game.title;
+  $("metadata").textContent = i === CHART ? "Open the original image from this square. It doesn’t count as a game."
+    : [game.year, game.genre, game.studio, game.platforms].filter(Boolean).join(" · ");
+  const link = $("igdb");
+  link.hidden = !game.url;
+  if (game.url) {
+    link.href = game.url;
+    link.textContent = "IGDB ↗ " + game.name;
+  } else link.removeAttribute("href");
+}
+$("fit").addEventListener("click", () => {
+  const fit = $("board").classList.toggle("fit");
+  $("fit").textContent = fit ? "Larger covers" : "Fit chart";
+  $("explorer").scrollIntoView({block: "start"});
+});
+let holdPreview = false;
+function buildExplorer() {
+  holdPreview = false;
+  const table = $("matrix");
+  table.replaceChildren();
+  const head = table.insertRow();
+  head.append(document.createElement("td"));
+  COLS.forEach((name, c) => {
+    const th = document.createElement("th");
+    th.scope = "col"; th.dataset.col = c; th.textContent = name;
+    head.append(th);
+  });
+  ROWS.forEach((name, r) => {
+    const tr = table.insertRow(), th = document.createElement("th");
+    th.scope = "row"; th.dataset.row = r; th.textContent = name; tr.append(th);
+    COLS.forEach((col, c) => {
+      const i = r * NC + c, b = document.createElement("button");
+      b.type = "button"; b.dataset.i = i; b.tabIndex = -1;
+      b.setAttribute("aria-label", [name, col, GAMES[i].title, i === CHART ? "Open image" : picked[i] ? "Played" : "Unplayed"].join(", "));
+      if (picked[i]) b.className = "on";
+      if (i === CHART) b.setAttribute("aria-haspopup", "dialog");
+      b.append(artwork(i, true)); tr.insertCell().append(b);
+    });
+  });
+  $("board").scrollTo(0, 0);
+  inspect(0);
+}
+// A click holds the preview long enough to move the pointer to its IGDB link.
+$("matrix").addEventListener("pointerleave", () => { holdPreview = false; });
+for (const type of ["pointerover", "focusin", "click"]) {
+  $("matrix").addEventListener(type, e => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    if (type === "pointerover" && (holdPreview || e.pointerType === "touch" || b.contains(e.relatedTarget))) return;
+    const i = +b.dataset.i;
+    if (b.tabIndex !== 0) inspect(i);
+    if (type === "click") {
+      if (i === CHART) openChart();
+      else holdPreview = true;
+    }
+  });
+}
+$("matrix").addEventListener("keydown", e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  holdPreview = false;
+  const i = +b.dataset.i;
+  const next = {ArrowLeft: i - 1, ArrowRight: i + 1, ArrowUp: i - NC, ArrowDown: i + NC,
+    Home: i - colOf(i), End: i - colOf(i) + NC - 1}[e.key];
+  if (next === undefined) return;
+  e.preventDefault();
+  const to = $("matrix").querySelector(`[data-i="${next}"]`);
+  if (to) {
+    to.focus({preventScroll: true});
+    to.scrollIntoView({block: "nearest", inline: "nearest"});
+    if (to.getBoundingClientRect().top < $("details").getBoundingClientRect().bottom) {
+      $("explorer").scrollIntoView({block: "start"});
+    }
+  }
+});
 
 // ---- Results ----
 function shares(byRow) {
@@ -333,7 +780,8 @@ function shares(byRow) {
   return outer.map((l, a) => {
     let n = 0;
     inner.forEach((_, b) => { n += picked[byRow ? a * NC + b : b * NC + a]; });
-    return { l, n, p: n / inner.length };
+    const size = inner.length - (a === (byRow ? rowOf(CHART) : colOf(CHART)) ? 1 : 0);
+    return { l, n, size, p: n / size };
   });
 }
 function best(list) { return [...list].sort((x, y) => y.n - x.n)[0]; }
@@ -341,26 +789,69 @@ function bars(el, list) {
   el.innerHTML = "";
   list.forEach(x => {
     const tr = document.createElement("tr");
-    tr.title = `${x.l}: ${x.n} of 15 played`;
+    tr.title = `${x.l}: ${x.n} of ${x.size} played`;
     tr.innerHTML = `<td class="lbl"></td><td><div class="track"><div class="fill"></div></div></td><td class="val"></td>`;
     tr.querySelector(".lbl").textContent = x.l;
     tr.querySelector(".fill").style.width = (x.p * 100) + "%";
-    tr.querySelector(".val").textContent = `${x.n} / 15`;
+    tr.querySelector(".val").textContent = `${x.n} / ${x.size}`;
     el.appendChild(tr);
   });
 }
-function openResults() { results(); show("results"); $("rtitle").focus({ preventScroll: true }); }
+function openResults() {
+  if (!canLeavePage() || total() < 5) return;
+  results(); show("results"); $("rtitle").focus({ preventScroll: true });
+}
+function reactions({You, Your, you, your, object}) {
+  return {
+    row: {
+      Artificial: `${You} consider the boss’s first two health bars a warm-up.`,
+      Fake: `${You} still have the trailer bookmarked in case they ever make that game.`,
+      Forced: `It took six friends and a two-hour video essay, but ${you} finally installed it.`,
+      Cringe: `Everyone in voice chat knows the opening monologue by now because ${you} keep reciting it.`,
+      Honest: `${You} bought Forklift Simulator to drive a forklift and got exactly what ${you} paid for.`,
+      Kino: `${You} let the credits roll all the way to the names of the catering staff.`,
+      Ludo: `${You} spent an hour in the training room testing whether a crouch cancels a reload.`,
+      Liminal: `${You} found an empty food court with one working light and took thirty screenshots.`,
+      "Trans-coded": `${You} came for the platforming and stayed for the three-hour discussion of the mirror scene.`,
+      Mainstream: `${You} own every sequel to the game that came with ${your} console.`,
+      Zoomer: `${You} learned the movement tech from a clip with a second game playing underneath it.`,
+      Boomer: `${You} still reach for the quicksave key before opening a suspicious door.`,
+      Weeb: `${You} can tell which studio animated the opening before the logo appears.`,
+      Based: `${You} gave the board’s most hated game a perfect score under ${your} usual username.`,
+      Grug: `${You} spent all those crafting points on a bigger rock.`,
+      tie: `${Your} top rows tied, so the board’s still arguing over where ${you} belong.`
+    },
+    column: {
+      Soul: `${Your} favorite detail is the little foot tap when the character stands still.`,
+      Core: `When someone asks where to start, ${you} already have the list in release order.`,
+      Pilled: `${You} went from asking where to start to running the wiki in six months.`,
+      Kino: `${Your} review opens with a paragraph on the lighting in a stairwell.`,
+      Spicy: `${You} know exactly which games need headphones before the title screen.`,
+      Fun: `${You} kept agreeing to one more round until the sun came up.`,
+      Cringe: `${Your} most played game is also the reason ${your} profile is private.`,
+      Reddit: `${You} found another hidden gem with 200,000 positive reviews.`,
+      Slop: `${You} finished the daily chores just in time for the weekly reset.`,
+      Nostalgia: `The menu music still takes ${object} back to a carpeted floor and a wired controller.`,
+      Ludo: `${You} skipped the plot summary and went straight to the frame data.`,
+      Humor: `${You} saved a clip of a guard getting launched into orbit by a cabbage.`,
+      Trash: `${You} paid a dollar for it and got a whole evening of complaints out of it.`,
+      Cute: `${Your} party has no healer because the little guy with the hat needed a spot.`,
+      FOTM: `${Your} group chat picks a new forever game every Friday.`,
+      tie: `${Your} top columns tied, so /v/ can’t settle on why ${you} play.`
+    }
+  };
+}
 function results() {
   const n = total();
   const rows = shares(true), cols = shares(false);
   const T = shared
-    ? { are: "They're", your: "Their", you: "they" }
-    : { are: "You're", your: "Your", you: "you" };
+    ? { are: "They're", Your: "Their", You: "They", your: "their", you: "they", object: "them" }
+    : { are: "You're", Your: "Your", You: "You", your: "your", you: "you", object: "you" };
   $("rtitle").textContent = shared ? "Their results" : "Your results";
-  $("ctitle").textContent = `${T.your} chart`;
+  $("ctitle").textContent = `${T.Your} chart`;
   $("rownote").textContent = `Share of each row ${T.you}'ve played.`;
   $("colnote").textContent = `Share of each column ${T.you}'ve played.`;
-  $("minnote").textContent = `Each square is one game, laid out like the chart. Filled squares are the ones ${T.you} played.`;
+  $("minnote").textContent = `Hover, tap or use the arrow keys to explore. Green checks mark games ${T.you} played.`;
   if (n < 5) {
     $("verdict").textContent = "Not enough games yet";
     $("blurb").textContent = "Pick at least 5 games to get a result.";
@@ -368,29 +859,33 @@ function results() {
     // A winner needs a single top group with at least 2 games
     const pick = list => { const top = best(list); return list.filter(x => x.n === top.n).length === 1 && top.n >= 2 ? top : null; };
     const r = pick(rows), c = pick(cols);
-    const first = x => {
-      if (!x) return "";
-      let t = x.meaning.replace(/^[\w-]+: /, "").split(/(?<=\.)\s/)[0].replace(/\.$/, "");
-      if (/^[A-Z][a-z]/.test(t)) t = t[0].toLowerCase() + t.slice(1);
-      return t;
-    };
-    const line = (x, kind, gl) => x
-      ? `More of what ${T.you} played sits in the ${x.l} ${kind} than in any other.${gl[x.l] ? ` ${x.l} means ${first(gl[x.l])}.` : ""}`
-      : `${T.your} games are spread evenly across ${kind}s, with no single favourite.`;
     const art = w => (/^[AEIOU]/i.test(w) || w === "Honest") ? "an" : "a";
     const cn = c && c.l, rn = r && r.l;
     $("verdict").textContent = !r && !c ? `${T.are} a bit of everything`
       : c && r ? `${T.are} ${art(cn)} ${cn} ${rn} gamer`
       : `${T.are} a mostly ${cn || rn} gamer`;
-    $("blurb").textContent = `${line(c, "column", GLOSS.columns)} ${line(r, "row", GLOSS.rows)}`;
+    const lines = reactions(T);
+    $("blurb").replaceChildren();
+    for (const [axis, winner] of [["row", r], ["column", c]]) {
+      const span = document.createElement("span");
+      span.dataset.axis = axis;
+      span.dataset.result = winner ? winner.l : "tie";
+      span.textContent = lines[axis][span.dataset.result];
+      $("blurb").append(span);
+    }
   }
   const rowsPlayed = rows.filter(x => x.n > 0).length, colsPlayed = cols.filter(x => x.n > 0).length;
   $("stats").innerHTML = "";
-  [[`${n}`, "games played"], [`${Math.round(n / N * 100)}%`, "of the chart"], [`${rowsPlayed} / 15`, "rows touched"], [`${colsPlayed} / 15`, "columns touched"]]
+  [[`${n}`, "games played"], [`${Math.round(n / PLAYABLE * 100)}%`, "of the chart"], [`${rowsPlayed} / 15`, "rows touched"], [`${colsPlayed} / 15`, "columns touched"]]
     .forEach(([v, k]) => { const d = document.createElement("div"); d.className = "stat"; d.innerHTML = `<div class="n head"></div><div class="note"></div>`; d.firstChild.textContent = v; d.lastChild.textContent = k; $("stats").appendChild(d); });
   bars($("rowbars"), rows); bars($("colbars"), cols);
-  $("mini").innerHTML = "";
-  picked.forEach(v => { const s = document.createElement("span"); if (v) s.className = "on"; $("mini").appendChild(s); });
+  $("mini").replaceChildren(...GAMES.map((_, i) => {
+    const square = document.createElement("span");
+    if (i === CHART) square.className = "original-square";
+    else if (picked[i]) square.className = "on";
+    return square;
+  }));
+  buildExplorer();
   if (!shared) history.replaceState(null, "", "#p=" + encode());
 }
 if (navigator.share) $("copy").textContent = "Share my results";
@@ -404,15 +899,28 @@ $("copy").addEventListener("click", async () => {
   catch (e) { $("copied").textContent = "Copy this: " + location.href; }
 });
 $("edit").addEventListener("click", () => {
-  history.replaceState(null, "", location.pathname + location.search);
-  $("copied").textContent = "";
-  show("quiz"); goRow(0, true);
+  $("edit-mode").hidden = !$("edit-mode").hidden;
+  $("edit").setAttribute("aria-expanded", !$("edit-mode").hidden);
 });
-$("clear").addEventListener("click", () => {
-  picked.fill(0); save();
+function editPicks(columns) {
+  $("edit-mode").hidden = true;
+  $("edit").setAttribute("aria-expanded", "false");
+  chooseMode(columns);
   history.replaceState(null, "", location.pathname + location.search);
   $("copied").textContent = "";
-  show("start"); row = 0; renderRow(false);
+  show("quiz"); goPage(page, true);
+}
+$("edit-rows").addEventListener("click", () => editPicks(false));
+$("edit-columns").addEventListener("click", () => editPicks(true));
+$("clear").addEventListener("click", () => {
+  if (!window.confirm("Clear all your picks and start over?")) return;
+  picked.fill(0); page = 0; chartOpened = false; setMode(false); save();
+  $("edit-mode").hidden = true;
+  $("edit").setAttribute("aria-expanded", "false");
+  history.replaceState(null, "", location.pathname + location.search);
+  $("copied").textContent = "";
+  show("start");
+  $("go-start").focus({ preventScroll: true });
 });
 
 // Glossary (labels and meanings), built once
@@ -431,8 +939,7 @@ $("clear").addEventListener("click", () => {
 const m = location.hash.match(/p=([A-Za-z0-9_-]+)/);
 let fromLink = false;
 if (m) fromLink = decode(m[1]);
-else { try { const s = localStorage.getItem("gcq-picks"); if (s) decode(s); } catch (e) {} }
-renderRow(false);
+if (!fromLink) loadSaved();
 if (fromLink) enterShared();
 </script>
 </body>
